@@ -5,8 +5,8 @@
 Submission for **Aethermind 2026 — National Innovation Challenge** (BRAC University Computer Club).
 Category: **2.2 Medical & Healthcare** · SDG target: **3.8** (access to safe, effective medicines)
 
-- 🔗 Live mockup: _add GitHub Pages URL_
-- 📄 Pitch deck: _add Google Drive link_
+- 🔗 Live mockup: https://atef-ui.github.io/rxbondhu/
+- 📄 Pitch deck: https://drive.google.com/file/d/1ZqY7Aq1JGEhjJ2Fsabi05C6GzSeaRKpk/view
 - 🎬 Video pitch: _add YouTube link_
 
 ---
