@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RxBondhu — Pitch deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  @page{size:1920px 1080px;margin:0}
+  :root{--paper:#F6F3EC;--ink:#13213C;--muted:#5B6577;--line:#E1DBCD;--teal:#0E7469;--teal-soft:#E2F1EE;--coral:#D9483B;--coral-soft:#FBE7E4;--amber:#C98512;--amber-soft:#FDF1DC}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#888}
+  body{font-family:Inter,"Hind Siliguri",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .s{width:1920px;height:1080px;background:var(--paper);position:relative;overflow:hidden;padding:90px 110px;page-break-after:always;break-after:page}
+  .s:last-child{page-break-after:auto}
+  .k{font-size:22px;font-weight:700;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:76px;line-height:1.05;margin:0 0 26px;letter-spacing:-.025em;font-weight:800}
+  h2{font-size:60px;line-height:1.08;margin:0 0 40px;letter-spacing:-.02em;font-weight:800;max-width:1500px}
+  p{font-size:28px;line-height:1.45;color:var(--muted);margin:0}
+  .bn{font-family:"Hind Siliguri",sans-serif}
+  .foot{position:absolute;left:110px;right:110px;bottom:44px;display:flex;justify-content:space-between;font-size:18px;color:#9A9384}
+  .logo{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--teal);color:#fff;font-weight:800;font-size:28px;vertical-align:middle;margin-right:18px}
+  .grid{display:grid;gap:28px}
+  .card{background:#fff;border:2px solid var(--line);border-radius:24px;padding:34px}
+  .card h3{font-size:30px;margin:0 0 10px}
+  .card p{font-size:24px}
+  .stat{font-size:96px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+  .stat.c{color:var(--coral)}
+  .src{font-size:16px;color:#9A9384;margin-top:14px}
+  .tag{display:inline-block;background:var(--teal-soft);color:#0B5C54;font-weight:700;border-radius:10px;padding:6px 14px;font-size:20px;margin-right:8px}
+  table{border-collapse:collapse;width:100%;font-size:22px}
+  th{text-align:left;color:var(--muted);font-weight:600;font-size:18px;padding:12px 14px;border-bottom:2px solid var(--line)}
+  td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}
+  .todo{border:3px dashed var(--amber);background:var(--amber-soft);border-radius:20px;padding:22px 28px;color:#6B4A0E;font-size:22px}
+  .rx{background:#FFFEF9;border-radius:10px;padding:30px 34px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35);transform:rotate(-2deg);font-family:Caveat,cursive;color:#1D2B6B;font-size:40px;line-height:1.35}
+  .rx small{display:block;font:600 18px Inter;color:#555;border-bottom:3px solid #9DB3D6;padding-bottom:10px;margin-bottom:10px}
+  .pipe{display:flex;align-items:stretch;gap:14px;margin:6px 0 40px}
+  .pipe div{flex:1;background:#fff;border:2px solid var(--line);border-radius:18px;padding:20px 18px;font-size:21px;font-weight:600;position:relative}
+  .pipe div small{display:block;font-weight:400;color:var(--muted);font-size:17px;margin-top:6px}
+  .pipe div.own{border-color:var(--teal);background:var(--teal-soft)}
+  .lean{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr .75fr;gap:14px;height:720px}
+  .lean .b{background:#fff;border:2px solid var(--line);border-radius:18px;padding:20px 22px;font-size:19px;line-height:1.4;color:var(--ink)}
+  .lean .b b{display:block;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin-bottom:8px}
+  .lean .b ul{margin:0;padding-left:20px}
+  .lean .tall{grid-row:span 2}
+  .lean .wide{grid-column:span 5}
+  .lean .half{grid-column:span 2}
+  .lean .half3{grid-column:span 3}
+  .road{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .road .card{padding:26px}
+  .road .card b{color:var(--teal);font-size:20px;text-transform:uppercase;letter-spacing:.06em}
+  .road .card ul{margin:10px 0 0;padding-left:22px;font-size:22px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<!-- 1. TITLE -->
+<section class="s" style="display:grid;grid-template-columns:1.15fr .85fr;gap:80px;align-items:center">
+  <div>
+    <div style="font-size:40px;font-weight:800;margin-bottom:70px"><span class="logo">Rx</span>RxBondhu <span class="bn" style="font-weight:600;color:var(--muted);font-size:32px">আরএক্স বন্ধু</span></div>
+    <h1 style="font-size:92px">Every prescription,<br>understood.</h1>
+    <p style="font-size:32px;max-width:900px">AI that reads handwritten Bangladeshi prescriptions, catches duplicate medicines, and reminds patients in spoken Bangla.</p>
+    <div style="margin-top:50px"><span class="tag">2.2 Medical &amp; Healthcare</span><span class="tag">SDG Target 3.8</span></div>
+    <p style="margin-top:40px;font-size:24px">Team <b style="color:var(--ink)">[TEAM NAME]</b> · [Member 1] · [Member 2] · [Member 3] · [Member 4]</p>
+  </div>
+  <div class="rx"><small>Dr. A. Rahman · MBBS · sample, fictional</small>℞<br>Tab. Napa 500mg 1+0+1<br>Cap. Sergel 20mg 1+0+0<br>Tab. Mon~s 10 0+0+1<br>Tab. Fexo 120mg 0+0+1</div>
+  <div class="foot"><span>Aethermind 2026 · National Innovation Challenge</span><span>1 / 7</span></div>
+</section>
+
+<!-- 2. PROBLEM -->
+<section class="s">
+  <div class="k">The problem</div>
+  <h2>A 48-second visit ends with a slip of paper that nobody can read.</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card"><div class="stat">48 s</div><h3 style="margin-top:18px">average doctor visit</h3><p>Bangladesh has the shortest primary-care consultations of 67 countries studied. There's no time to explain.</p><div class="src">Irving et al., BMJ Open 2017</div></div>
+    <div class="card"><div class="stat c">46%</div><h3 style="margin-top:18px">illegible handwriting</h3><p>In 900 outpatient prescriptions from three cities. Directions for use were wrong or missing in 42%.</p><div class="src">Haque et al., J. Appl. Pharm. Sci. 2016</div></div>
+    <div class="card"><div class="stat">~¾</div><h3 style="margin-top:18px">of out-of-pocket health spend is medicines</h3><p>Families pay for every misread or duplicated medicine themselves. The poorest spend ~10% of their budget on it.</p><div class="src">HIES 2016–17 analysis, PLOS ONE 2022</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px">
+    <div class="card" style="padding:26px 34px"><h3>Root cause</h3><p>Handwritten prescriptions, plus hundreds of brand names for the same generic, plus no one to explain. A 2017 High Court order to write legibly didn't fix it.</p></div>
+    <div class="todo"><b>What we heard (add before submitting):</b> findings from 5 pharmacists and 5 patients or caregivers, e.g. "Pharmacist in Mirpur: ~X of every 10 prescriptions need a guess."</div>
+  </div>
+  <div class="foot"><span>RxBondhu</span><span>2 / 7</span></div>
+</section>
+
+<!-- 3. SOLUTION -->
+<section class="s">
+  <div class="k">The product</div>
+  <h2>Photo in. Checked medicines and Bangla reminders out.</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card"><div style="font-size:54px">📷</div><h3>1 · Snap</h3><p>Patient (or pharmacy) photographs the handwritten prescription.</p></div>
+    <div class="card"><div style="font-size:54px">🔎</div><h3>2 · Read &amp; match</h3><p>Each line is read and matched to a registered Bangladeshi brand → generic. If unsure, it asks instead of guessing.</p></div>
+    <div class="card" style="border-color:#F2C2BC;background:#FFF8F7"><div style="font-size:54px">⚠️</div><h3>3 · Safety check</h3><p>“You already take Ace 500. Napa 500 is the same paracetamol.” Duplicates are caught across prescriptions.</p></div>
+    <div class="card"><div style="font-size:54px">🔔</div><h3>4 · Remind</h3><p>“1+0+1, খাবার পরে” becomes a morning/night plan with Bangla voice calls that work on feature phones.</p></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px">
+    <div class="card"><h3>👪 Family plan</h3><p>A son or daughter working abroad sees whether a parent took their medicine and gets an alert on a missed dose.</p></div>
+    <div class="card"><h3>🏥 Pharmacy &amp; e-pharmacy API</h3><p>Uploaded prescriptions arrive already read. Pharmacists review only the uncertain lines instead of typing up every one.</p></div>
+  </div>
+  <p style="margin-top:30px;font-size:22px">Clickable mockup: <b style="color:var(--teal)">[GITHUB PAGES URL]</b></p>
+  <div class="foot"><span>RxBondhu</span><span>3 / 7</span></div>
+</section>
+
+<!-- 4. TECH -->
+<section class="s">
+  <div class="k">How it works · buildable in 10 days</div>
+  <h2>Our own model, our own brand database, and confidence scores that know when to ask.</h2>
+  <div class="pipe">
+    <div>Pre-process<small>deskew, crop (OpenCV)</small></div>
+    <div>Line detection<small>pretrained detector</small></div>
+    <div class="own">Handwriting model<small>fine-tuned on BD prescription datasets</small></div>
+    <div class="own">Lexicon matching<small>brand DB + confidence</small></div>
+    <div class="own">Sig parser<small>1+0+1, Bangla numerals</small></div>
+    <div class="own">Duplicate check<small>vs patient history</small></div>
+    <div>Reminders<small>push · SMS · voice</small></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:34px">
+    <div class="card"><h3>Not a prompt wrapper</h3>
+      <table><tr><td style="width:38%"><b>Brand → generic DB</b></td><td>Built and cleaned by us. The core asset.</td></tr>
+      <tr><td><b>Handwriting model</b></td><td>Fine-tuned on Bangladeshi doctors' handwriting, with held-out accuracy reported</td></tr>
+      <tr><td><b>Constrained matching</b></td><td>Only registered brands can be output; low confidence goes to a human</td></tr>
+      <tr><td><b>Data flywheel</b></td><td>Every human correction becomes new training data</td></tr></table></div>
+    <div class="card"><h3>Why 10 days is realistic</h3>
+      <p style="font-size:22px;line-height:1.55">• Public datasets exist: <b style="color:var(--ink)">Doctor's Handwritten Prescription BD</b> (4,680 images), <b style="color:var(--ink)">RxHandBD</b>, and 600 bilingual prescription images<br>• Stack: React PWA · FastAPI · PyTorch · Postgres<br>• Data collection and labelling start now. Code starts 11 Dec.</p></div>
+  </div>
+  <div class="foot"><span>RxBondhu</span><span>4 / 7</span></div>
+</section>
+
+<!-- 5. MARKET -->
+<section class="s">
+  <div class="k">Market &amp; alternatives</div>
+  <h2>E-pharmacies already pay people to read prescriptions. We make that work cheaper.</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:34px">
+    <div class="card"><div class="stat" style="font-size:80px">150k+</div><h3 style="margin-top:14px">registered retail pharmacies</h3><div class="src">DGDA figures as reported by Financial Express / Bangladesh Post</div></div>
+    <div class="card"><div class="stat" style="font-size:80px">~$3B</div><h3 style="margin-top:14px">domestic medicine market</h3><div class="src">IQVIA-based estimates, 2025–26</div></div>
+    <div class="card"><div class="stat" style="font-size:80px">75%</div><h3 style="margin-top:14px">of households own a smartphone</h3><div class="src">BBS, Apr–Jun 2026. Voice calls cover the rest</div></div>
+  </div>
+  <table style="background:#fff;border-radius:20px;overflow:hidden">
+    <tr><th>What people do today</th><th>Why it falls short</th><th>RxBondhu's edge</th></tr>
+    <tr><td>Ask the pharmacy salesperson</td><td>Often untrained; no record, no reminders</td><td>Checked against registered brands; schedule kept</td></tr>
+    <tr><td>E-pharmacy upload (Arogga, Osudpotro, MedEasy)</td><td>Pharmacist types it up and calls: slow and costly</td><td><b>Our customer:</b> per-prescription API</td></tr>
+    <tr><td>Reminder apps (Medisafe), Google Lens</td><td>English, manual entry; can't read doctor handwriting</td><td>Bangla voice, BD brand database, handwriting model</td></tr>
+    <tr><td>Doctor e-prescription software</td><td>Slow adoption in private chambers outside Dhaka</td><td>Works on the paper that exists today</td></tr>
+  </table>
+  <div class="foot"><span>RxBondhu</span><span>5 / 7</span></div>
+</section>
+
+<!-- 6. BUSINESS MODEL -->
+<section class="s" style="padding-top:70px">
+  <div class="k">Lean canvas &amp; unit economics</div>
+  <div class="lean">
+    <div class="b tall"><b>Problem</b><ul><li>Illegible handwritten prescriptions</li><li>Same generic sold under many brands, so duplicates go unnoticed</li><li>No one explains dose timing</li></ul></div>
+    <div class="b"><b>Solution</b><ul><li>Handwriting → registered brand</li><li>Duplicate-generic check</li><li>Bangla voice reminders</li></ul></div>
+    <div class="b tall"><b>Unique value</b>Every prescription, understood, in Bangla. It asks when unsure instead of guessing.</div>
+    <div class="b"><b>Unfair advantage</b>Clean BD brand → generic DB + a labelled handwriting dataset that grows with every correction</div>
+    <div class="b tall"><b>Customer segments</b><ul><li><b>Payers:</b> e-pharmacies, pharmacy chains, families abroad</li><li><b>Users:</b> chronic patients, elderly people, caregivers</li></ul></div>
+    <div class="b"><b>Key metrics</b><ul><li>Name accuracy (top-1)</li><li>% lines auto-confirmed</li><li>On-time dose rate</li></ul></div>
+    <div class="b"><b>Channels</b><ul><li>E-pharmacy partners hand out the app</li><li>Pharmacy counters</li><li>Diaspora Facebook groups</li></ul></div>
+    <div class="b half"><b>Cost structure</b>Model hosting (GPU/CPU inference), SMS/voice gateway minutes, brand-DB upkeep, pharmacist reviewers for low-confidence lines, sales to pharmacies</div>
+    <div class="b half3"><b>Revenue streams (prices are assumptions to validate)</b>
+      <table style="font-size:19px"><tr><td>E-pharmacy / chain API</td><td><b>৳3 per prescription</b></td><td>2 partners × 500/day → ৳90k/mo</td></tr>
+      <tr><td>Pharmacy counter plan</td><td><b>৳499 / month</b></td><td>100 pharmacies → ৳50k/mo</td></tr>
+      <tr><td>Family plan (diaspora)</td><td><b>৳149 / month</b></td><td>1,000 families → ৳149k/mo</td></tr></table></div>
+    <div class="b wide" style="display:flex;gap:50px;align-items:center;font-size:21px"><span><b style="display:inline">Year-1 target (illustrative):</b> ≈ ৳2.9 lakh / month</span><span><b style="display:inline">Est. inference cost:</b> under ৳0.5 per prescription → high gross margin</span><span><b style="display:inline">Core app:</b> free for patients. We never sell patient data</span></div>
+  </div>
+  <div class="foot"><span>RxBondhu</span><span>6 / 7</span></div>
+</section>
+
+<!-- 7. SDG + ROADMAP -->
+<section class="s">
+  <div class="k">Impact &amp; path to scale</div>
+  <h2 style="margin-bottom:30px">SDG Target 3.8: access to safe, effective medicines for all.</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:34px">
+    <div class="card"><h3>Prescriptions read correctly</h3><p>Top-1 accuracy on held-out real prescriptions; % auto-confirmed safely</p></div>
+    <div class="card"><h3>Duplicate medicines caught</h3><p>Count, and ৳ saved per patient from not buying the same generic twice</p></div>
+    <div class="card"><h3>Doses taken on time</h3><p>On-time rate for patients with reminders vs their first two weeks</p></div>
+  </div>
+  <div class="road">
+    <div class="card"><b>0–3 months</b><ul><li>Demo Day MVP</li><li>Pilot with 1 e-pharmacy + 10 pharmacies in Dhaka</li><li>Publish accuracy numbers</li></ul></div>
+    <div class="card"><b>3–12 months</b><ul><li>2–3 e-pharmacy API contracts</li><li>Family plan via remittance and diaspora channels</li><li>Divisional cities: Chattogram, Rajshahi, Khulna</li></ul></div>
+    <div class="card"><b>12–36 months</b><ul><li>Pharmacy chains nationwide</li><li>Plug into doctor e-prescription tools</li><li>Partner with NGO health-worker programmes</li></ul></div>
+  </div>
+  <p style="margin-top:36px;font-size:24px"><b style="color:var(--ink)">Team [TEAM NAME]:</b> [Name: ML] · [Name: backend] · [Name: frontend/design] · [Name: business &amp; research]</p>
+  <div class="foot"><span>RxBondhu · Code: [GITHUB URL] · Demo: [PAGES URL]</span><span>7 / 7</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RxBondhu — Prescription reader &amp; dose companion (Round 1 mockup)</title>
+<meta name="description" content="Static frontend mockup for Aethermind 2026 Round 1. Photograph a handwritten prescription, check medicines, get a Bangla dose schedule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F3EC; --card:#FFFFFF; --ink:#13213C; --muted:#5B6577; --line:#E4DFD3;
+    --teal:#0E7469; --teal-2:#0B5C54; --teal-soft:#E2F1EE;
+    --coral:#D9483B; --coral-soft:#FBE7E4; --amber:#C98512; --amber-soft:#FDF1DC;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:"Hind Siliguri","Inter",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.45}
+  body.en{font-family:"Inter","Hind Siliguri",system-ui,sans-serif}
+  body.en [data-bn], body:not(.en) [data-en]{display:none !important}
+  button{font:inherit;cursor:pointer}
+
+  /* top bar */
+  .top{position:sticky;top:0;z-index:20;background:rgba(246,243,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-family:Inter,sans-serif;font-size:20px;letter-spacing:-.02em}
+  .logo{width:34px;height:34px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
+  .tabs{display:flex;gap:4px;background:#ECE7DB;border-radius:999px;padding:4px;margin-left:auto}
+  .tabs button{border:0;background:transparent;padding:7px 14px;border-radius:999px;color:var(--muted);font-weight:600;font-size:14px}
+  .tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .lang{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-weight:600;font-size:14px}
+  .notice{max-width:1180px;margin:14px auto 0;padding:0 20px}
+  .notice div{background:var(--amber-soft);border:1px solid #F1DDB4;color:#6B4A0E;border-radius:12px;padding:9px 14px;font-size:13.5px}
+
+  main{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+  .view{display:none}.view.on{display:block}
+
+  /* patient view */
+  .pgrid{display:grid;grid-template-columns:1fr 390px;gap:40px;align-items:start}
+  @media (max-width:900px){.pgrid{grid-template-columns:1fr}.steps{order:2}}
+  h1{font-size:34px;line-height:1.15;margin:6px 0 10px;letter-spacing:-.01em}
+  .lede{color:var(--muted);font-size:17px;max-width:560px;margin:0 0 22px}
+  .steps{display:flex;flex-direction:column;gap:10px}
+  .step{display:flex;gap:14px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;align-items:flex-start;transition:.15s}
+  .step:hover{border-color:#cfc8b8}
+  .step.on{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+  .step .n{flex:none;width:28px;height:28px;border-radius:50%;background:#EEE9DD;display:grid;place-items:center;font-weight:700;font-size:14px;font-family:Inter}
+  .step.on .n{background:var(--teal);color:#fff}
+  .step b{display:block;font-size:16px}
+  .step span.d{color:var(--muted);font-size:14px}
+  .ai{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;color:var(--teal-2);background:var(--teal-soft);border-radius:6px;padding:2px 8px}
+
+  /* phone */
+  .phone{width:390px;max-width:100%;margin:0 auto;height:780px;background:#0E1424;border-radius:46px;padding:12px;box-shadow:0 30px 60px -20px rgba(19,33,60,.35)}
+  .screen{position:relative;height:100%;background:var(--paper);border-radius:36px;overflow:hidden;display:flex;flex-direction:column}
+  .status{height:40px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font:600 13px Inter;color:var(--ink);flex:none}
+  .scr{display:none;flex:1;overflow:auto;padding:6px 18px 90px}
+  .scr.on{display:block}
+  .apphead{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
+  .apphead h2{font-size:22px;margin:0}
+  .avatar{width:36px;height:36px;border-radius:50%;background:#E9D9C6;display:grid;place-items:center;font-weight:700}
+  .cta{width:100%;border:0;border-radius:20px;background:var(--teal);color:#fff;padding:20px;display:flex;align-items:center;gap:14px;text-align:left;box-shadow:0 10px 20px -10px rgba(14,116,105,.7)}
+  .cta .ic{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:26px;flex:none}
+  .cta b{font-size:19px;display:block}
+  .cta small{opacity:.85;font-size:13.5px}
+  .sec{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:22px 0 8px}
+  body:not(.en) .sec{text-transform:none;letter-spacing:0;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+  .dose{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+  .dose:last-child{border-bottom:0}
+  .pill{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
+  .dose .t{flex:1}
+  .dose b{display:block;font-size:15.5px}
+  .dose small{color:var(--muted);font-size:13px}
+  .chip{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .chip.ok{background:var(--teal-soft);color:var(--teal-2)}
+  .chip.due{background:var(--amber-soft);color:#8A5A07}
+  .chip.miss{background:var(--coral-soft);color:var(--coral)}
+
+  /* scan */
+  .rx{position:relative;margin:4px auto 0;background:#FFFEF9;border-radius:6px;padding:16px 16px 18px;box-shadow:0 8px 24px -12px rgba(0,0,0,.35);transform:rotate(-1.2deg);font-family:"Caveat",cursive;color:#1D2B6B}
+  .rx .hd{font-family:Inter;color:#333;border-bottom:2px solid #9DB3D6;padding-bottom:6px;margin-bottom:8px}
+  .rx .hd b{font-size:13px;display:block}.rx .hd small{font-size:10.5px;color:#666}
+  .rx .rxs{font:700 22px Georgia,serif;color:#333}
+  .rx .ln{position:relative;font-size:21px;line-height:1.25;padding:3px 4px;border-radius:4px}
+  .rx .ln .dz{font-size:18px;opacity:.85;margin-left:6px}
+  .box{position:absolute;inset:-1px;border:2px solid var(--teal);border-radius:5px;opacity:0;transition:opacity .3s}
+  .box.low{border-color:var(--amber)}
+  .ln.hit .box{opacity:1}
+  .scanbar{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--teal),transparent);top:0;animation:scan 2.2s linear infinite;box-shadow:0 0 18px var(--teal)}
+  @keyframes scan{0%{top:6%}100%{top:94%}}
+  .progress{margin-top:18px}
+  .prow{display:flex;align-items:center;gap:10px;font-size:14px;padding:6px 0;color:var(--muted)}
+  .prow.done{color:var(--ink)}
+  .dot{width:18px;height:18px;border-radius:50%;border:2px solid #CFC8B8;flex:none;display:grid;place-items:center;font-size:11px;color:#fff}
+  .prow.done .dot{background:var(--teal);border-color:var(--teal)}
+
+  /* review */
+  .med{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .med .row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .med b{font-size:16px}
+  .med .gen{color:var(--muted);font-size:13px}
+  .med .sig{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .tag{font-size:12.5px;background:#F1EDE3;border-radius:7px;padding:3px 8px;font-weight:600}
+  .conf{font:700 11.5px Inter;color:var(--teal-2)}
+  .med.low{border-color:#EBC77F;background:#FFFBF2}
+  .med.low .conf{color:#8A5A07}
+  .ask{margin-top:10px;font-size:13.5px}
+  .opts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+  .opt{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:6px 10px;font-weight:600;font-size:13.5px}
+  .opt.sel{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-2)}
+  .alert{background:var(--coral-soft);border:1px solid #F2C2BC;border-radius:14px;padding:12px 14px;margin-bottom:12px;color:#7A2219}
+  .alert b{display:block;font-size:15.5px;margin-bottom:2px;color:var(--coral)}
+  .alert p{margin:0;font-size:13.5px}
+
+  .primary{width:100%;border:0;background:var(--teal);color:#fff;border-radius:14px;padding:14px;font-weight:700;font-size:16px;margin-top:8px}
+  .ghost{width:100%;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:14px;padding:12px;font-weight:600;font-size:15px;margin-top:8px}
+
+  /* schedule */
+  .slot{display:flex;gap:12px;margin-bottom:14px}
+  .slot .when{width:62px;flex:none;text-align:center}
+  .slot .when .e{font-size:22px}
+  .slot .when b{display:block;font-size:13.5px}
+  .slot .when small{font:600 11.5px Inter;color:var(--muted)}
+  .slot .list{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 12px}
+  .voice{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:16px;padding:14px;margin-top:6px}
+  .voice .play{width:42px;height:42px;border-radius:50%;background:var(--teal);border:0;color:#fff;font-size:16px;flex:none}
+  .voice small{opacity:.75;font-size:12.5px;display:block}
+  .wave{display:flex;gap:3px;align-items:center;height:20px;margin-top:4px}
+  .wave i{width:3px;background:#7FD1C6;border-radius:2px;height:30%}
+  .voice.playing .wave i{animation:w .9s ease-in-out infinite}
+  .wave i:nth-child(2n){animation-delay:.15s!important}.wave i:nth-child(3n){animation-delay:.3s!important}
+  @keyframes w{0%,100%{height:25%}50%{height:100%}}
+
+  /* family */
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+  .day{text-align:center;font-size:12px;color:var(--muted)}
+  .day i{display:block;height:34px;border-radius:9px;margin-top:4px;background:var(--teal)}
+  .day i.p{background:linear-gradient(var(--coral) 34%,var(--teal) 34%)}
+  .day i.f{background:#E9E4D8}
+  .big{font:800 38px Inter;letter-spacing:-.02em}
+
+  /* bottom nav */
+  .bnav{position:absolute;bottom:0;left:0;right:0;height:72px;background:rgba(255,255,255,.95);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding-bottom:8px}
+  .bnav button{border:0;background:none;color:var(--muted);font-size:11.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .bnav button .e{font-size:20px}
+  .bnav button.on{color:var(--teal)}
+
+  /* pharmacy dashboard */
+  .dash{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+  @media (max-width:900px){.dash{grid-template-columns:1fr}}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 18px}
+  @media (max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .kpi small{color:var(--muted);font-size:13px}
+  .kpi b{display:block;font:800 26px Inter;margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;color:var(--muted);font-weight:600;font-size:12.5px;padding:10px;border-bottom:1px solid var(--line)}
+  td{padding:11px 10px;border-bottom:1px solid var(--line)}
+  tr.sel td{background:var(--teal-soft)}
+  tbody tr{cursor:pointer}
+  .bar{height:6px;border-radius:6px;background:#EEE9DD;overflow:hidden;width:70px;display:inline-block;vertical-align:middle;margin-right:6px}
+  .bar i{display:block;height:100%;background:var(--teal)}
+  .bar i.l{background:var(--amber)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .panel h3{margin:0 0 4px;font-size:18px}
+  .tline{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .hand{font-family:Caveat,cursive;font-size:19px;color:#1D2B6B}
+  .actions{display:flex;gap:8px;margin-top:14px}
+  .actions button{flex:1}
+
+  /* about */
+  .about{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:900px){.about{grid-template-columns:1fr}}
+  .about .card h3{margin:0 0 6px;font-size:17px}
+  .about .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .pipe{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 26px}
+  .pipe span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+  .pipe em{color:var(--muted);font-style:normal}
+  footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 20px 40px}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <div class="brand"><div class="logo">Rx</div>RxBondhu <span style="font:500 14px 'Hind Siliguri';color:var(--muted)">আরএক্স বন্ধু</span></div>
+  <nav class="tabs" role="tablist">
+    <button class="on" data-view="patient"><span data-bn>রোগীর অ্যাপ</span><span data-en>Patient app</span></button>
+    <button data-view="pharmacy"><span data-bn>ফার্মেসি ড্যাশবোর্ড</span><span data-en>Pharmacy dashboard</span></button>
+    <button data-view="about"><span data-bn>কীভাবে কাজ করে</span><span data-en>How it works</span></button>
+  </nav>
+  <button class="lang" id="lang">English</button>
+</div></header>
+
+<div class="notice"><div>
+  <span data-bn><b>রাউন্ড ১ স্ট্যাটিক মকআপ।</b> এখানে কোনো ব্যাকএন্ড বা এআই কোড নেই (নিয়ম ৫.৩)। সব ডেটা কাল্পনিক — শুধু ব্যবহারকারীর যাত্রা দেখানোর জন্য।</span>
+  <span data-en><b>Round 1 static mockup.</b> No backend or AI code yet (rule 5.3). All data is illustrative and only shows the user flow.</span>
+</div></div>
+
+<main>
+<!-- ===================== PATIENT ===================== -->
+<section class="view on" id="v-patient">
+  <div class="pgrid">
+    <div class="steps-wrap">
+      <h1><span data-bn>হাতের লেখা প্রেসক্রিপশন, এখন সহজে বোঝা যায়।</span><span data-en>Handwritten prescriptions, finally readable.</span></h1>
+      <p class="lede"><span data-bn>ছবি তুলুন। RxBondhu ওষুধের নাম পড়ে, বাংলাদেশের নিবন্ধিত ব্র্যান্ডের সাথে মিলিয়ে দেখে, একই ওষুধ দুইবার হচ্ছে কিনা ধরে, আর বাংলায় ভয়েস রিমাইন্ডার দেয়।</span><span data-en>Take a photo. RxBondhu reads the medicine names, matches them against Bangladesh's registered brands, catches the same drug prescribed twice, and reminds you in spoken Bangla.</span></p>
+      <div class="steps" id="steps">
+        <button class="step on" data-go="home"><div class="n">1</div><div><b><span data-bn>হোম: আজকের ওষুধ</span><span data-en>Home: today's doses</span></b><span class="d"><span data-bn>কোন ওষুধ খাওয়া হয়েছে, কোনটা বাকি।</span><span data-en>What's been taken and what's due.</span></span></div></button>
+        <button class="step" data-go="scan"><div class="n">2</div><div><b><span data-bn>প্রেসক্রিপশন স্ক্যান</span><span data-en>Scan the prescription</span></b><span class="d"><span data-bn>হাতের লেখা থেকে প্রতিটি লাইন আলাদা করে পড়া।</span><span data-en>Each handwritten line is located and read.</span></span><br><span class="ai"><span data-bn>এআই: হাতের লেখা শনাক্তকরণ</span><span data-en>AI: handwriting recognition</span></span></div></button>
+        <button class="step" data-go="review"><div class="n">3</div><div><b><span data-bn>মিলিয়ে নিন ও সতর্কতা</span><span data-en>Confirm &amp; safety check</span></b><span class="d"><span data-bn>অনিশ্চিত নাম হলে প্রশ্ন করে; আগের ওষুধের সাথে একই জেনেরিক থাকলে সতর্ক করে।</span><span data-en>Asks when unsure; warns when a generic duplicates something you already take.</span></span><br><span class="ai"><span data-bn>এআই: ব্র্যান্ড ডাটাবেস ম্যাচিং + কনফিডেন্স</span><span data-en>AI: brand-database matching + confidence</span></span></div></button>
+        <button class="step" data-go="schedule"><div class="n">4</div><div><b><span data-bn>বাংলায় সময়সূচি</span><span data-en>Schedule in Bangla</span></b><span class="d"><span data-bn>"১+০+১, খাবারের পরে" থেকে সকাল-দুপুর-রাতের তালিকা ও ভয়েস কল।</span><span data-en>"1+0+1, after food" becomes a morning/noon/night plan with voice calls.</span></span></div></button>
+        <button class="step" data-go="family"><div class="n">5</div><div><b><span data-bn>পরিবার দেখবে</span><span data-en>Family can follow along</span></b><span class="d"><span data-bn>প্রবাসী সন্তান বাবা-মায়ের ওষুধ খাওয়া দেখতে পারেন — এটাই পেইড প্ল্যান।</span><span data-en>A child working abroad can follow a parent's doses. This is the paid plan.</span></span></div></button>
+      </div>
+    </div>
+
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span>●●● 4G ▮</span></div>
+
+      <!-- HOME -->
+      <div class="scr on" id="s-home">
+        <div class="apphead"><div><small style="color:var(--muted)"><span data-bn>শুভ সকাল,</span><span data-en>Good morning,</span></small><h2><span data-bn>রহিমা খাতুন</span><span data-en>Rahima Khatun</span></h2></div><div class="avatar">র</div></div>
+        <button class="cta" data-go="scan"><div class="ic">📷</div><div><b><span data-bn>প্রেসক্রিপশনের ছবি তুলুন</span><span data-en>Photograph a prescription</span></b><small><span data-bn>হাতের লেখা হলেও চলবে</span><span data-en>Handwritten is fine</span></small></div></button>
+        <div class="sec"><span data-bn>আজকের ওষুধ</span><span data-en>Today's doses</span></div>
+        <div class="card">
+          <div class="dose"><div class="pill" style="background:#E2F1EE">💊</div><div class="t"><b><span data-bn>এইস ৫০০</span><span data-en>Ace 500</span></b><small><span data-bn>সকাল ৮:০০ · খাবারের পরে</span><span data-en>8:00 AM · after food</span></small></div><span class="chip ok"><span data-bn>খাওয়া হয়েছে</span><span data-en>Taken</span></span></div>
+          <div class="dose"><div class="pill" style="background:#FDF1DC">💊</div><div class="t"><b><span data-bn>এইস ৫০০</span><span data-en>Ace 500</span></b><small><span data-bn>দুপুর ২:০০ · খাবারের পরে</span><span data-en>2:00 PM · after food</span></small></div><span class="chip due"><span data-bn>বাকি</span><span data-en>Due</span></span></div>
+          <div class="dose"><div class="pill" style="background:#EDEAF7">💊</div><div class="t"><b><span data-bn>এইস ৫০০</span><span data-en>Ace 500</span></b><small><span data-bn>রাত ১০:০০ · খাবারের পরে</span><span data-en>10:00 PM · after food</span></small></div><span class="chip due"><span data-bn>বাকি</span><span data-en>Due</span></span></div>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px"><span data-bn>৩ দিন আগে ডা. করিমের প্রেসক্রিপশন থেকে।</span><span data-en>From Dr. Karim's prescription, 3 days ago.</span></p>
+      </div>
+
+      <!-- SCAN -->
+      <div class="scr" id="s-scan">
+        <div class="apphead"><h2><span data-bn>পড়া হচ্ছে…</span><span data-en>Reading…</span></h2><span class="chip ok" id="scanCount">0/4</span></div>
+        <div class="rx" id="rx">
+          <div class="scanbar" id="scanbar"></div>
+          <div class="hd"><b>Dr. A. Rahman — MBBS, FCPS (Medicine)</b><small>Sample prescription · fictional · Chamber: Rajshahi</small></div>
+          <div class="rxs">℞</div>
+          <div class="ln"><span class="box"></span>Tab. Napa 500 mg <span class="dz">1+0+1 (খাবার পরে) — ৫ দিন</span></div>
+          <div class="ln"><span class="box"></span>Cap. Sergel 20 mg <span class="dz">1+0+0 (খাবার আগে) — ১ মাস</span></div>
+          <div class="ln"><span class="box low"></span>Tab. Mon<span style="letter-spacing:-2px">~</span>s 10 <span class="dz">0+0+1 — ১ মাস</span></div>
+          <div class="ln"><span class="box"></span>Tab. Fexo 120 mg <span class="dz">0+0+1 — ৭ দিন</span></div>
+        </div>
+        <div class="progress" id="prog">
+          <div class="prow"><span class="dot">✓</span><span data-bn>লাইন খোঁজা ও হাতের লেখা পড়া</span><span data-en>Finding lines &amp; reading handwriting</span></div>
+          <div class="prow"><span class="dot">✓</span><span data-bn>নিবন্ধিত ব্র্যান্ডের সাথে মেলানো</span><span data-en>Matching against registered brands</span></div>
+          <div class="prow"><span class="dot">✓</span><span data-bn>ডোজ ও সময় বোঝা (১+০+১)</span><span data-en>Understanding dose &amp; timing (1+0+1)</span></div>
+          <div class="prow"><span class="dot">✓</span><span data-bn>আপনার চলমান ওষুধের সাথে মিলিয়ে দেখা</span><span data-en>Checking against medicines you already take</span></div>
+        </div>
+        <button class="primary" data-go="review" id="toReview" style="opacity:.4;pointer-events:none"><span data-bn>ফলাফল দেখুন</span><span data-en>See results</span></button>
+      </div>
+
+      <!-- REVIEW -->
+      <div class="scr" id="s-review">
+        <div class="apphead"><h2><span data-bn>মিলিয়ে নিন</span><span data-en>Please check</span></h2></div>
+        <div class="alert">
+          <b>⚠ <span data-bn>একই ওষুধ দুইবার!</span><span data-en>Same medicine twice!</span></b>
+          <p><span data-bn>আপনি আগের প্রেসক্রিপশন থেকে <b style="display:inline;color:inherit">এইস ৫০০</b> খাচ্ছেন। নতুন <b style="display:inline;color:inherit">নাপা ৫০০</b>-তেও প্যারাসিটামল আছে। দুটো একসাথে খেলে মাত্রা বেশি হতে পারে। ফার্মাসিস্ট বা ডাক্তারকে জিজ্ঞেস করুন।</span><span data-en>You're already taking <b style="display:inline;color:inherit">Ace 500</b> from an earlier prescription. The new <b style="display:inline;color:inherit">Napa 500</b> is also paracetamol. Taking both can exceed the safe daily dose. Ask your pharmacist or doctor.</span></p>
+        </div>
+        <div class="med"><div class="row"><div><b>Napa 500 mg</b><div class="gen">Paracetamol · Tablet</div></div><span class="conf">97%</span></div><div class="sig"><span class="tag"><span data-bn>১+০+১</span><span data-en>1+0+1</span></span><span class="tag"><span data-bn>খাবারের পরে</span><span data-en>After food</span></span><span class="tag"><span data-bn>৫ দিন</span><span data-en>5 days</span></span></div></div>
+        <div class="med"><div class="row"><div><b>Sergel 20 mg</b><div class="gen">Esomeprazole · Capsule</div></div><span class="conf">95%</span></div><div class="sig"><span class="tag"><span data-bn>১+০+০</span><span data-en>1+0+0</span></span><span class="tag"><span data-bn>খাবারের আগে</span><span data-en>Before food</span></span><span class="tag"><span data-bn>১ মাস</span><span data-en>1 month</span></span></div></div>
+        <div class="med low"><div class="row"><div><b>Mon?s 10</b><div class="gen"><span data-bn>নিশ্চিত নই</span><span data-en>Not sure</span></div></div><span class="conf">61%</span></div>
+          <div class="ask"><span data-bn>এটা কোনটা? (প্যাকেট দেখে মিলিয়ে নিন)</span><span data-en>Which one is it? (check the box)</span></div>
+          <div class="opts"><button class="opt sel">Monas 10 · Montelukast</button><button class="opt">Montene 10 · Montelukast</button><button class="opt"><span data-bn>অন্যটা</span><span data-en>Other</span></button></div>
+        </div>
+        <div class="med"><div class="row"><div><b>Fexo 120 mg</b><div class="gen">Fexofenadine · Tablet</div></div><span class="conf">93%</span></div><div class="sig"><span class="tag"><span data-bn>০+০+১</span><span data-en>0+0+1</span></span><span class="tag"><span data-bn>৭ দিন</span><span data-en>7 days</span></span></div></div>
+        <button class="primary" data-go="schedule"><span data-bn>সময়সূচি তৈরি করুন</span><span data-en>Create schedule</span></button>
+        <button class="ghost"><span data-bn>ফার্মাসিস্টকে পাঠান</span><span data-en>Send to a pharmacist</span></button>
+      </div>
+
+      <!-- SCHEDULE -->
+      <div class="scr" id="s-schedule">
+        <div class="apphead"><h2><span data-bn>আপনার সময়সূচি</span><span data-en>Your schedule</span></h2></div>
+        <div class="slot"><div class="when"><div class="e">🌅</div><b><span data-bn>সকাল</span><span data-en>Morning</span></b><small>7:30 / 8:00</small></div><div class="list">
+          <div class="dose"><div class="t"><b>Sergel 20</b><small><span data-bn>নাস্তার ৩০ মিনিট আগে</span><span data-en>30 min before breakfast</span></small></div></div>
+          <div class="dose"><div class="t"><b>Napa 500</b><small><span data-bn>নাস্তার পরে</span><span data-en>After breakfast</span></small></div></div></div></div>
+        <div class="slot"><div class="when"><div class="e">🌙</div><b><span data-bn>রাত</span><span data-en>Night</span></b><small>10:00</small></div><div class="list">
+          <div class="dose"><div class="t"><b>Napa 500</b><small><span data-bn>রাতের খাবারের পরে</span><span data-en>After dinner</span></small></div></div>
+          <div class="dose"><div class="t"><b>Monas 10</b><small><span data-bn>ঘুমানোর আগে</span><span data-en>Before sleep</span></small></div></div>
+          <div class="dose"><div class="t"><b>Fexo 120</b><small><span data-bn>৭ দিন পর্যন্ত</span><span data-en>For 7 days</span></small></div></div></div></div>
+        <div class="voice" id="voice"><button class="play" id="play">▶</button><div style="flex:1"><b style="font-size:14.5px"><span data-bn>ভয়েস রিমাইন্ডার শুনুন</span><span data-en>Hear the voice reminder</span></b><small><span data-bn>"রহিমা আপা, এখন সার্জেল খাওয়ার সময়। নাস্তার আগে একটা।"</span><span data-en>"Rahima apa, it's time for Sergel. One before breakfast." (spoken in Bangla)</span></small><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+        <div class="card" style="margin-top:12px;font-size:14px"><b><span data-bn>রিমাইন্ডার যেভাবে আসবে</span><span data-en>How reminders arrive</span></b><br>
+          <label style="display:flex;gap:8px;margin-top:8px"><input type="checkbox" checked> <span data-bn>অ্যাপ নোটিফিকেশন</span><span data-en>App notification</span></label>
+          <label style="display:flex;gap:8px;margin-top:4px"><input type="checkbox" checked> <span data-bn>ভয়েস কল (ফিচার ফোনেও)</span><span data-en>Voice call (works on feature phones)</span></label>
+          <label style="display:flex;gap:8px;margin-top:4px"><input type="checkbox"> SMS</label></div>
+        <button class="primary" data-go="family"><span data-bn>পরিবারকে যুক্ত করুন</span><span data-en>Add a family member</span></button>
+      </div>
+
+      <!-- FAMILY -->
+      <div class="scr" id="s-family">
+        <div class="apphead"><div><small style="color:var(--muted)"><span data-bn>রফিক (দুবাই) দেখছেন</span><span data-en>Rafiq (in Dubai) is viewing</span></small><h2><span data-bn>আম্মার ওষুধ</span><span data-en>Amma's medicines</span></h2></div><div class="avatar">র</div></div>
+        <div class="card"><small style="color:var(--muted)"><span data-bn>এই সপ্তাহে সময়মতো খাওয়া</span><span data-en>Taken on time this week</span></small><div class="big">86%</div>
+          <div class="week">
+            <div class="day">শনি<i></i></div><div class="day">রবি<i></i></div><div class="day">সোম<i class="p"></i></div><div class="day">মঙ্গল<i></i></div><div class="day">বুধ<i></i></div><div class="day">বৃহ<i class="p"></i></div><div class="day">শুক্র<i class="f"></i></div>
+          </div></div>
+        <div class="sec"><span data-bn>সতর্কতা</span><span data-en>Alerts</span></div>
+        <div class="card">
+          <div class="dose"><div class="pill" style="background:var(--coral-soft)">⏰</div><div class="t"><b><span data-bn>রাতের ডোজ বাদ পড়েছে</span><span data-en>Night dose missed</span></b><small><span data-bn>বৃহস্পতিবার · মোনাস ১০ · ২ বার কল করা হয়েছিল</span><span data-en>Thursday · Monas 10 · called twice</span></small></div><span class="chip miss"><span data-bn>বাদ</span><span data-en>Missed</span></span></div>
+          <div class="dose"><div class="pill" style="background:var(--amber-soft)">📦</div><div class="t"><b><span data-bn>সার্জেল ৪ দিনে শেষ হবে</span><span data-en>Sergel runs out in 4 days</span></b><small><span data-bn>এক ট্যাপে কাছের ফার্মেসি থেকে অর্ডার</span><span data-en>Reorder from a nearby pharmacy in one tap</span></small></div></div>
+        </div>
+        <div class="card" style="margin-top:12px;background:var(--teal);color:#fff;border:0"><b><span data-bn>পরিবার প্ল্যান — ৳১৪৯/মাস</span><span data-en>Family plan — ৳149/month</span></b><div style="font-size:13.5px;opacity:.9"><span data-bn>বাদ পড়া ডোজে সাথে সাথে জানানো, সাপ্তাহিক রিপোর্ট, রিফিল রিমাইন্ডার।</span><span data-en>Instant missed-dose alerts, weekly report, refill reminders.</span></div></div>
+      </div>
+
+      <nav class="bnav">
+        <button class="on" data-go="home"><span class="e">🏠</span><span data-bn>হোম</span><span data-en>Home</span></button>
+        <button data-go="scan"><span class="e">📷</span><span data-bn>স্ক্যান</span><span data-en>Scan</span></button>
+        <button data-go="schedule"><span class="e">🗓️</span><span data-bn>সময়সূচি</span><span data-en>Schedule</span></button>
+        <button data-go="family"><span class="e">👪</span><span data-bn>পরিবার</span><span data-en>Family</span></button>
+      </nav>
+    </div></div>
+  </div>
+</section>
+
+<!-- ===================== PHARMACY ===================== -->
+<section class="view" id="v-pharmacy">
+  <h1 style="font-size:28px"><span data-bn>ফার্মেসি / ই-ফার্মেসি ড্যাশবোর্ড</span><span data-en>Pharmacy / e-pharmacy dashboard</span></h1>
+  <p class="lede" style="max-width:760px"><span data-bn>ই-ফার্মেসিতে রোগীরা প্রেসক্রিপশনের ছবি আপলোড করেন, আর ফার্মাসিস্ট হাতে টাইপ করে ফোনে মিলিয়ে নেন। RxBondhu এপিআই আগেই পড়ে রাখে; ফার্মাসিস্ট শুধু অনিশ্চিত লাইনগুলো দেখেন।</span><span data-en>On e-pharmacies, patients upload prescription photos and a pharmacist types them up and calls to confirm. The RxBondhu API pre-reads every upload, so the pharmacist only reviews the uncertain lines.</span></p>
+  <div class="kpis">
+    <div class="kpi"><small><span data-bn>আজকের প্রেসক্রিপশন</span><span data-en>Prescriptions today</span></small><b>312</b></div>
+    <div class="kpi"><small><span data-bn>স্বয়ংক্রিয়ভাবে নিশ্চিত</span><span data-en>Auto-confirmed</span></small><b>71%</b></div>
+    <div class="kpi"><small><span data-bn>পর্যালোচনা দরকার</span><span data-en>Needs review</span></small><b>90</b></div>
+    <div class="kpi"><small><span data-bn>ডুপ্লিকেট জেনেরিক ধরা পড়েছে</span><span data-en>Duplicate generics caught</span></small><b>14</b></div>
+  </div>
+  <div class="dash">
+    <div class="panel" style="padding:6px 6px 0">
+      <table><thead><tr><th><span data-bn>অর্ডার</span><span data-en>Order</span></th><th><span data-bn>এলাকা</span><span data-en>Area</span></th><th><span data-bn>ওষুধ</span><span data-en>Items</span></th><th><span data-bn>পড়ার নিশ্চয়তা</span><span data-en>Read confidence</span></th><th><span data-bn>স্ট্যাটাস</span><span data-en>Status</span></th></tr></thead>
+      <tbody id="orders">
+        <tr class="sel"><td>#A-20417</td><td>Mirpur 10</td><td>4</td><td><span class="bar"><i class="l" style="width:61%"></i></span>61%</td><td><span class="chip due"><span data-bn>দেখুন</span><span data-en>Review</span></span></td></tr>
+        <tr><td>#A-20416</td><td>Uttara</td><td>3</td><td><span class="bar"><i style="width:96%"></i></span>96%</td><td><span class="chip ok"><span data-bn>নিশ্চিত</span><span data-en>Confirmed</span></span></td></tr>
+        <tr><td>#A-20415</td><td>Khulna Sadar</td><td>6</td><td><span class="bar"><i style="width:92%"></i></span>92%</td><td><span class="chip miss"><span data-bn>ডুপ্লিকেট</span><span data-en>Duplicate</span></span></td></tr>
+        <tr><td>#A-20414</td><td>Chattogram</td><td>2</td><td><span class="bar"><i style="width:98%"></i></span>98%</td><td><span class="chip ok"><span data-bn>নিশ্চিত</span><span data-en>Confirmed</span></span></td></tr>
+        <tr><td>#A-20413</td><td>Rajshahi</td><td>5</td><td><span class="bar"><i class="l" style="width:74%"></i></span>74%</td><td><span class="chip due"><span data-bn>দেখুন</span><span data-en>Review</span></span></td></tr>
+        <tr><td>#A-20412</td><td>Dhanmondi</td><td>3</td><td><span class="bar"><i style="width:95%"></i></span>95%</td><td><span class="chip ok"><span data-bn>নিশ্চিত</span><span data-en>Confirmed</span></span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="panel">
+      <h3>#A-20417 · Mirpur 10</h3>
+      <small style="color:var(--muted)"><span data-bn>শুধু হলুদ লাইনটি দেখতে হবে</span><span data-en>Only the amber line needs a human</span></small>
+      <div style="margin-top:10px">
+        <div class="tline"><div><span class="hand">Tab. Napa 500 mg</span><br><b>Napa 500 mg</b> · Paracetamol</div><span class="chip ok">97%</span></div>
+        <div class="tline"><div><span class="hand">Cap. Sergel 20 mg</span><br><b>Sergel 20 mg</b> · Esomeprazole</div><span class="chip ok">95%</span></div>
+        <div class="tline" style="background:#FFFBF2"><div><span class="hand">Tab. Mon~s 10</span><br><b>Monas 10?</b> · <span data-bn>বিকল্প: Montene 10</span><span data-en>alt: Montene 10</span></div><span class="chip due">61%</span></div>
+        <div class="tline"><div><span class="hand">Tab. Fexo 120 mg</span><br><b>Fexo 120 mg</b> · Fexofenadine</div><span class="chip ok">93%</span></div>
+      </div>
+      <div class="alert" style="margin-top:12px"><b><span data-bn>রোগীর চলমান ওষুধে প্যারাসিটামল আছে</span><span data-en>Patient already on paracetamol</span></b><p><span data-bn>Ace 500 (৩ দিন আগের অর্ডার)। দুটো একসাথে দেওয়ার আগে রোগীকে জিজ্ঞেস করুন।</span><span data-en>Ace 500 (order 3 days ago). Check with the patient before dispensing both.</span></p></div>
+      <div class="actions"><button class="primary" style="margin:0"><span data-bn>অনুমোদন</span><span data-en>Approve</span></button><button class="ghost" style="margin:0"><span data-bn>রোগীকে কল</span><span data-en>Call patient</span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="view" id="v-about">
+  <h1 style="font-size:28px"><span data-bn>কীভাবে কাজ করবে (১০ দিনে যা বানানো হবে)</span><span data-en>How it will work (what we build in the 10-day round)</span></h1>
+  <div class="pipe">
+    <span>📷 <span data-bn>ছবি</span><span data-en>Photo</span></span><em>→</em>
+    <span><span data-bn>লাইন শনাক্ত</span><span data-en>Line detection</span></span><em>→</em>
+    <span><span data-bn>হাতের লেখা মডেল (বিডি ডেটাসেটে ফাইন-টিউন)</span><span data-en>Handwriting model (fine-tuned on BD datasets)</span></span><em>→</em>
+    <span><span data-bn>ব্র্যান্ড ডাটাবেসে সীমিত ম্যাচিং</span><span data-en>Brand-lexicon constrained matching</span></span><em>→</em>
+    <span><span data-bn>ডোজ পার্সার (১+০+১)</span><span data-en>Dose parser (1+0+1)</span></span><em>→</em>
+    <span><span data-bn>জেনেরিক ডুপ্লিকেট চেক</span><span data-en>Duplicate-generic check</span></span><em>→</em>
+    <span>🔔 <span data-bn>বাংলা ভয়েস রিমাইন্ডার</span><span data-en>Bangla voice reminders</span></span>
+  </div>
+  <div class="about">
+    <div class="card"><h3><span data-bn>শুধু র‍্যাপার নয়</span><span data-en>Not a prompt wrapper</span></h3><p><span data-bn>নিজস্ব ব্র্যান্ড-জেনেরিক ডাটাবেস, বাংলাদেশি হাতের লেখায় ফাইন-টিউন করা মডেল, কনফিডেন্স স্কোর, এবং মানুষের নিশ্চিতকরণ থেকে নতুন প্রশিক্ষণ ডেটা।</span><span data-en>Our own brand→generic database, a model fine-tuned on Bangladeshi handwriting, calibrated confidence, and every human correction becomes new training data.</span></p></div>
+    <div class="card"><h3><span data-bn>কে টাকা দেয়</span><span data-en>Who pays</span></h3><p><span data-bn>ই-ফার্মেসি ও ফার্মেসি চেইন প্রতি প্রেসক্রিপশনে এপিআই ফি দেয়। পরিবার প্ল্যান (৳১৪৯/মাস) প্রবাসী সন্তানদের জন্য। রোগীর জন্য মূল অ্যাপ বিনামূল্যে।</span><span data-en>E-pharmacies and pharmacy chains pay a per-prescription API fee. The family plan (৳149/month) is for children working abroad. The core app is free for patients.</span></p></div>
+    <div class="card"><h3>SDG 3.8</h3><p><span data-bn>নিরাপদ ও কার্যকর ওষুধে প্রবেশাধিকার। মাপা হবে: সঠিকভাবে পড়া প্রেসক্রিপশনের হার, ধরা পড়া ডুপ্লিকেট, সময়মতো ডোজের হার।</span><span data-en>Access to safe, effective medicines. Measured by: share of prescriptions read correctly, duplicates caught, on-time dose rate.</span></p></div>
+  </div>
+</section>
+</main>
+
+<footer>RxBondhu · Aethermind 2026 · <span data-bn>স্ট্যাটিক মকআপ, MIT লাইসেন্স</span><span data-en>Static mockup, MIT licensed</span></footer>
+
+<script>
+  // UI-only state for the static mockup. No data processing, no network calls.
+  const order = ['home','scan','review','schedule','family'];
+  let scanTimers = [];
+
+  function go(id){
+    document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
+    document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.dataset.go === id));
+    document.querySelectorAll('.bnav button').forEach(b => b.classList.toggle('on', b.dataset.go === id));
+    if (id === 'scan') playScan();
+  }
+
+  function playScan(){
+    scanTimers.forEach(clearTimeout); scanTimers = [];
+    const lines = document.querySelectorAll('#rx .ln');
+    const rows = document.querySelectorAll('#prog .prow');
+    const btn = document.getElementById('toReview');
+    lines.forEach(l => l.classList.remove('hit'));
+    rows.forEach(r => r.classList.remove('done'));
+    btn.style.opacity = .4; btn.style.pointerEvents = 'none';
+    document.getElementById('scanbar').style.display = 'block';
+    lines.forEach((l, i) => scanTimers.push(setTimeout(() => {
+      l.classList.add('hit');
+      document.getElementById('scanCount').textContent = (i + 1) + '/4';
+    }, 500 + i * 450)));
+    rows.forEach((r, i) => scanTimers.push(setTimeout(() => r.classList.add('done'), 900 + i * 550)));
+    scanTimers.push(setTimeout(() => {
+      btn.style.opacity = 1; btn.style.pointerEvents = 'auto';
+      document.getElementById('scanbar').style.display = 'none';
+    }, 3200));
+  }
+
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]');
+    if (g) go(g.dataset.go);
+    const t = e.target.closest('.tabs button');
+    if (t){
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b === t));
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + t.dataset.view));
+    }
+    const o = e.target.closest('.opt');
+    if (o){ o.parentElement.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === o)); }
+    const r = e.target.closest('#orders tr');
+    if (r){ document.querySelectorAll('#orders tr').forEach(x => x.classList.toggle('sel', x === r)); }
+  });
+
+  document.getElementById('lang').addEventListener('click', () => {
+    const en = document.body.classList.toggle('en');
+    document.documentElement.lang = en ? 'en' : 'bn';
+    document.getElementById('lang').textContent = en ? 'বাংলা' : 'English';
+  });
+
+  document.getElementById('play').addEventListener('click', () => {
+    const v = document.getElementById('voice');
+    v.classList.add('playing');
+    setTimeout(() => v.classList.remove('playing'), 3000);
+  });
+</script>
+</body>
+</html>
