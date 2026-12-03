@@ -1,10 +1,10 @@
-# VeyRa
+# VeyRa: AI that reads Bangladesh's handwritten prescriptions and keeps patients safe
 
 **Every prescription, understood.** Photograph a handwritten prescription. VeyRa reads it, matches each medicine against Bangladesh's registered brands, flags a dose or duration the doctor left out instead of guessing, warns when the same generic is prescribed twice, and turns "1+0+1, খাবার পরে" into Bangla reminders.
 
 VeyRa is a reading and reminder assistant. It does not diagnose or give dose advice.
 
-Submission for **Aethermind 2026 — National Innovation Challenge** (BRAC University Computer Club).
+Team **Methamorphosis** · submission for **Aethermind 2026 — National Innovation Challenge** (BRAC University Computer Club).
 Category: **2.2 Medical & Healthcare** · SDG target: **3.8** (access to safe, effective medicines)
 
 - 🔗 Live mockup: https://atef-ui.github.io/veyra/
