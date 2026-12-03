@@ -1,11 +1,13 @@
-# RxBondhu · আরএক্স বন্ধু
+# VeyRa
 
-**Every prescription, understood.** Photograph a handwritten prescription. RxBondhu reads it, matches each medicine against Bangladesh's registered brands, warns when the same generic is prescribed twice, and turns "1+0+1, খাবার পরে" into Bangla voice reminders.
+**Every prescription, understood.** Photograph a handwritten prescription. VeyRa reads it, matches each medicine against Bangladesh's registered brands, flags a dose or duration the doctor left out instead of guessing, warns when the same generic is prescribed twice, and turns "1+0+1, খাবার পরে" into Bangla reminders.
+
+VeyRa is a reading and reminder assistant. It does not diagnose or give dose advice.
 
 Submission for **Aethermind 2026 — National Innovation Challenge** (BRAC University Computer Club).
 Category: **2.2 Medical & Healthcare** · SDG target: **3.8** (access to safe, effective medicines)
 
-- 🔗 Live mockup: https://atef-ui.github.io/rxbondhu/
+- 🔗 Live mockup: https://atef-ui.github.io/veyra/
 - 📄 Pitch deck: https://drive.google.com/file/d/1ZqY7Aq1JGEhjJ2Fsabi05C6GzSeaRKpk/view
 - 🎬 Video pitch: _add YouTube link_
 
@@ -34,6 +36,16 @@ Run locally: open `index.html` in a browser. No build step.
 - Medicines are about **three-quarters** of household out-of-pocket health spending (PLOS ONE 2022).
 
 Full sources: [`docs/market-research.md`](docs/market-research.md).
+
+## Safety and privacy
+
+- **Human in the loop.** Low-confidence lines are confirmed by the patient or a pharmacist. A missing dose or duration is flagged, never guessed. The patient is always told to check against the medicine box.
+- **Not medical advice.** VeyRa reads and reminds. It does not diagnose, prescribe or change doses.
+- **Data.** Health data is sensitive under Bangladesh's Personal Data Protection Ordinance 2025. VeyRa asks for consent before the first scan (a guardian for under-18s), keeps the minimum data, deletes photos after confirmation on request, and never sells patient data.
+- **No outside AI APIs on real prescriptions.** Models run on our own hosting. Demos use fictional prescriptions, or real ones only with consent and personal details blurred.
+- **Honest claims.** The handwriting model is fine-tuned during the build round. We will call it fine-tuned only once held-out accuracy, including the confident-but-wrong rate, is published in this repo.
+
+Details: [`docs/architecture.md`](docs/architecture.md#privacy-safety-and-positioning).
 
 ## Team
 | Name | University | Role |

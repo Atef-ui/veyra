@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>RxBondhu — Pitch deck</title>
+<title>VeyRa — Pitch deck</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
   @page{size:1920px 1080px;margin:0}
@@ -56,9 +56,9 @@
 <!-- 1. TITLE -->
 <section class="s" style="display:grid;grid-template-columns:1.15fr .85fr;gap:80px;align-items:center">
   <div>
-    <div style="font-size:40px;font-weight:800;margin-bottom:70px"><span class="logo">Rx</span>RxBondhu <span class="bn" style="font-weight:600;color:var(--muted);font-size:32px">আরএক্স বন্ধু</span></div>
+    <div style="font-size:40px;font-weight:800;margin-bottom:70px"><span class="logo">V</span>VeyRa</div>
     <h1 style="font-size:92px">Every prescription,<br>understood.</h1>
-    <p style="font-size:32px;max-width:900px">AI that reads handwritten Bangladeshi prescriptions, catches duplicate medicines, and reminds patients in spoken Bangla.</p>
+    <p style="font-size:32px;max-width:900px">AI that reads handwritten Bangladeshi prescriptions, flags what's missing, catches duplicate medicines, and reminds patients in Bangla.</p>
     <div style="margin-top:50px"><span class="tag">2.2 Medical &amp; Healthcare</span><span class="tag">SDG Target 3.8</span></div>
     <p style="margin-top:40px;font-size:24px">Team <b style="color:var(--ink)">[TEAM NAME]</b> · [Member 1] · [Member 2] · [Member 3] · [Member 4]</p>
   </div>
@@ -72,14 +72,14 @@
   <h2>A 48-second visit ends with a slip of paper that nobody can read.</h2>
   <div class="grid" style="grid-template-columns:repeat(3,1fr)">
     <div class="card"><div class="stat">48 s</div><h3 style="margin-top:18px">average doctor visit</h3><p>Bangladesh has the shortest primary-care consultations of 67 countries studied. There's no time to explain.</p><div class="src">Irving et al., BMJ Open 2017</div></div>
-    <div class="card"><div class="stat c">46%</div><h3 style="margin-top:18px">illegible handwriting</h3><p>In 900 outpatient prescriptions from three cities. Directions for use were wrong or missing in 42%.</p><div class="src">Haque et al., J. Appl. Pharm. Sci. 2016</div></div>
+    <div class="card"><div class="stat c">46%</div><h3 style="margin-top:18px">illegible handwriting</h3><p>In 900 outpatient prescriptions from three cities. 42% had errors in the directions for use.</p><div class="src">Haque et al., J. Appl. Pharm. Sci. 2016</div></div>
     <div class="card"><div class="stat">~¾</div><h3 style="margin-top:18px">of out-of-pocket health spend is medicines</h3><p>Families pay for every misread or duplicated medicine themselves. The poorest spend ~10% of their budget on it.</p><div class="src">HIES 2016–17 analysis, PLOS ONE 2022</div></div>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px">
     <div class="card" style="padding:26px 34px"><h3>Root cause</h3><p>Handwritten prescriptions, plus hundreds of brand names for the same generic, plus no one to explain. A 2017 High Court order to write legibly didn't fix it.</p></div>
     <div class="todo"><b>What we heard (add before submitting):</b> findings from 5 pharmacists and 5 patients or caregivers, e.g. "Pharmacist in Mirpur: ~X of every 10 prescriptions need a guess."</div>
   </div>
-  <div class="foot"><span>RxBondhu</span><span>2 / 7</span></div>
+  <div class="foot"><span>VeyRa</span><span>2 / 7</span></div>
 </section>
 
 <!-- 3. SOLUTION -->
@@ -87,42 +87,42 @@
   <div class="k">The product</div>
   <h2>Photo in. Checked medicines and Bangla reminders out.</h2>
   <div class="grid" style="grid-template-columns:repeat(4,1fr)">
-    <div class="card"><div style="font-size:54px">📷</div><h3>1 · Snap</h3><p>Patient (or pharmacy) photographs the handwritten prescription.</p></div>
-    <div class="card"><div style="font-size:54px">🔎</div><h3>2 · Read &amp; match</h3><p>Each line is read and matched to a registered Bangladeshi brand → generic. If unsure, it asks instead of guessing.</p></div>
+    <div class="card"><div style="font-size:54px">📷</div><h3>1 · Snap</h3><p>The patient, a family member or the pharmacy photographs the prescription. Shared family phones work.</p></div>
+    <div class="card"><div style="font-size:54px">🔎</div><h3>2 · Read &amp; match</h3><p>Each line is matched to a registered Bangladeshi brand → generic. If unsure, it asks. If the dose or duration is missing, it says so instead of guessing.</p></div>
     <div class="card" style="border-color:#F2C2BC;background:#FFF8F7"><div style="font-size:54px">⚠️</div><h3>3 · Safety check</h3><p>“You already take Ace 500. Napa 500 is the same paracetamol.” Duplicates are caught across prescriptions.</p></div>
-    <div class="card"><div style="font-size:54px">🔔</div><h3>4 · Remind</h3><p>“1+0+1, খাবার পরে” becomes a morning/night plan with Bangla voice calls that work on feature phones.</p></div>
+    <div class="card"><div style="font-size:54px">🔔</div><h3>4 · Remind</h3><p>“1+0+1, খাবার পরে” becomes a morning/night plan with Bangla app and SMS reminders. Voice calls for feature phones are on the roadmap.</p></div>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px">
     <div class="card"><h3>👪 Family plan</h3><p>A son or daughter working abroad sees whether a parent took their medicine and gets an alert on a missed dose.</p></div>
-    <div class="card"><h3>🏥 Pharmacy &amp; e-pharmacy API</h3><p>Uploaded prescriptions arrive already read. Pharmacists review only the uncertain lines instead of typing up every one.</p></div>
+    <div class="card"><h3>🏥 Pharmacy &amp; e-pharmacy API</h3><p>Uploaded prescriptions arrive already read. Pharmacists review only uncertain or incomplete lines instead of typing up every one.</p></div>
   </div>
-  <p style="margin-top:30px;font-size:22px">Clickable mockup: <b style="color:var(--teal)">atef-ui.github.io/rxbondhu</b></p>
-  <div class="foot"><span>RxBondhu</span><span>3 / 7</span></div>
+  <div style="margin-top:26px;display:flex;justify-content:space-between;gap:40px;align-items:baseline"><p style="margin:0;font-size:22px">Clickable mockup: <b style="color:var(--teal)">atef-ui.github.io/veyra</b></p><p style="margin:0;font-size:18px;color:var(--muted)">VeyRa reads and reminds. No diagnosis or dose advice; a human confirms anything uncertain.</p></div>
+  <div class="foot"><span>VeyRa</span><span>3 / 7</span></div>
 </section>
 
 <!-- 4. TECH -->
 <section class="s">
   <div class="k">How it works · buildable in 10 days</div>
-  <h2>Our own model, our own brand database, and confidence scores that know when to ask.</h2>
+  <h2>Our own brand database and safety checks, with confidence that knows when to ask.</h2>
   <div class="pipe">
     <div>Pre-process<small>deskew, crop (OpenCV)</small></div>
     <div>Line detection<small>pretrained detector</small></div>
-    <div class="own">Handwriting model<small>fine-tuned on BD prescription datasets</small></div>
+    <div>Handwriting model<small>to be fine-tuned on BD datasets</small></div>
     <div class="own">Lexicon matching<small>brand DB + confidence</small></div>
     <div class="own">Sig parser<small>1+0+1, Bangla numerals</small></div>
-    <div class="own">Duplicate check<small>vs patient history</small></div>
-    <div>Reminders<small>push · SMS · voice</small></div>
+    <div class="own">Safety checks<small>missing info · duplicates</small></div>
+    <div>Reminders<small>app · SMS · voice (later)</small></div>
   </div>
   <div style="display:grid;grid-template-columns:1.1fr .9fr;gap:34px">
     <div class="card"><h3>Not a prompt wrapper</h3>
       <table><tr><td style="width:38%"><b>Brand → generic DB</b></td><td>Built and cleaned by us. The core asset.</td></tr>
-      <tr><td><b>Handwriting model</b></td><td>Fine-tuned on Bangladeshi doctors' handwriting, with held-out accuracy reported</td></tr>
-      <tr><td><b>Constrained matching</b></td><td>Only registered brands can be output; low confidence goes to a human</td></tr>
-      <tr><td><b>Data flywheel</b></td><td>Every human correction becomes new training data</td></tr></table></div>
+      <tr><td><b>Safety checks</b></td><td>Missing dose/duration, duplicate generics: from drug reference data, not AI memory</td></tr>
+      <tr><td><b>Honest accuracy</b></td><td>Held-out accuracy and confident-but-wrong rate, reported on Demo Day</td></tr>
+      <tr><td><b>Constrained matching</b></td><td>Only DGDA-registered brands can be output; low confidence goes to a human, and each correction becomes training data</td></tr></table></div>
     <div class="card"><h3>Why 10 days is realistic</h3>
-      <p style="font-size:22px;line-height:1.55">• Public datasets exist: <b style="color:var(--ink)">Doctor's Handwritten Prescription BD</b> (4,680 images), <b style="color:var(--ink)">RxHandBD</b>, and 600 bilingual prescription images<br>• Stack: React PWA · FastAPI · PyTorch · Postgres<br>• Data collection and labelling start now. Code starts 11 Dec.</p></div>
+      <p style="font-size:22px;line-height:1.55">• Public datasets exist: <b style="color:var(--ink)">Doctor's Handwritten Prescription BD</b> (4,680 images), <b style="color:var(--ink)">RxHandBD</b>, and 600 bilingual prescription images<br>• Stack: React PWA · FastAPI · PyTorch · Postgres<br>• Data collection and labelling start now. Code starts 11 Dec.<br>• Real prescriptions stay with us: no photos to outside AI APIs</p></div>
   </div>
-  <div class="foot"><span>RxBondhu</span><span>4 / 7</span></div>
+  <div class="foot"><span>VeyRa</span><span>4 / 7</span></div>
 </section>
 
 <!-- 5. MARKET -->
@@ -130,18 +130,18 @@
   <div class="k">Market &amp; alternatives</div>
   <h2>E-pharmacies already pay people to read prescriptions. We make that work cheaper.</h2>
   <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:34px">
-    <div class="card"><div class="stat" style="font-size:80px">150k+</div><h3 style="margin-top:14px">registered retail pharmacies</h3><div class="src">DGDA figures as reported by Financial Express / Bangladesh Post</div></div>
+    <div class="card"><div class="stat" style="font-size:80px">1–2 lakh</div><h3 style="margin-top:14px">registered retail pharmacies</h3><div class="src">Estimates vary by source and year (DGDA via Financial Express; Daily Star 2024; MDPI 2025)</div></div>
     <div class="card"><div class="stat" style="font-size:80px">~$3B</div><h3 style="margin-top:14px">domestic medicine market</h3><div class="src">IQVIA-based estimates, 2025–26</div></div>
-    <div class="card"><div class="stat" style="font-size:80px">75%</div><h3 style="margin-top:14px">of households own a smartphone</h3><div class="src">BBS, Apr–Jun 2026. Voice calls cover the rest</div></div>
+    <div class="card"><div class="stat" style="font-size:80px">75%</div><h3 style="margin-top:14px">of households own a smartphone</h3><div class="src">BBS, Apr–Jun 2026. Family phones and SMS cover the rest</div></div>
   </div>
   <table style="background:#fff;border-radius:20px;overflow:hidden">
-    <tr><th>What people do today</th><th>Why it falls short</th><th>RxBondhu's edge</th></tr>
+    <tr><th>What people do today</th><th>Why it falls short (our research)</th><th>VeyRa's edge</th></tr>
     <tr><td>Ask the pharmacy salesperson</td><td>Often untrained; no record, no reminders</td><td>Checked against registered brands; schedule kept</td></tr>
     <tr><td>E-pharmacy upload (Arogga, Osudpotro, MedEasy)</td><td>Pharmacist types it up and calls: slow and costly</td><td><b>Our customer:</b> per-prescription API</td></tr>
-    <tr><td>Reminder apps (Medisafe), Google Lens</td><td>English, manual entry; can't read doctor handwriting</td><td>Bangla voice, BD brand database, handwriting model</td></tr>
-    <tr><td>Doctor e-prescription software</td><td>Slow adoption in private chambers outside Dhaka</td><td>Works on the paper that exists today</td></tr>
+    <tr><td>Reminder &amp; counselling apps (Medisafe, TrueMed), Google Lens</td><td>Manual entry or a human reads it; Lens can't read doctor handwriting</td><td>Reads the handwriting itself, flags missing info, BD brand database</td></tr>
+    <tr><td>Telehealth &amp; e-prescription (DigiCure, doctor software)</td><td>Only for prescriptions they write; most chambers still use paper</td><td>Works on the paper that exists today</td></tr>
   </table>
-  <div class="foot"><span>RxBondhu</span><span>5 / 7</span></div>
+  <div class="foot"><span>VeyRa</span><span>5 / 7</span></div>
 </section>
 
 <!-- 6. BUSINESS MODEL -->
@@ -149,11 +149,11 @@
   <div class="k">Lean canvas &amp; unit economics</div>
   <div class="lean">
     <div class="b tall"><b>Problem</b><ul><li>Illegible handwritten prescriptions</li><li>Same generic sold under many brands, so duplicates go unnoticed</li><li>No one explains dose timing</li></ul></div>
-    <div class="b"><b>Solution</b><ul><li>Handwriting → registered brand</li><li>Duplicate-generic check</li><li>Bangla voice reminders</li></ul></div>
+    <div class="b"><b>Solution</b><ul><li>Handwriting → registered brand</li><li>Missing-info &amp; duplicate checks</li><li>Bangla reminders</li></ul></div>
     <div class="b tall"><b>Unique value</b>Every prescription, understood, in Bangla. It asks when unsure instead of guessing.</div>
     <div class="b"><b>Unfair advantage</b>Clean BD brand → generic DB + a labelled handwriting dataset that grows with every correction</div>
-    <div class="b tall"><b>Customer segments</b><ul><li><b>Payers:</b> e-pharmacies, pharmacy chains, families abroad</li><li><b>Users:</b> chronic patients, elderly people, caregivers</li></ul></div>
-    <div class="b"><b>Key metrics</b><ul><li>Name accuracy (top-1)</li><li>% lines auto-confirmed</li><li>On-time dose rate</li></ul></div>
+    <div class="b tall"><b>Customer segments</b><ul><li><b>First customer:</b> e-pharmacies (they already pay staff to type prescriptions)</li><li><b>Then:</b> pharmacy counters, families abroad</li><li><b>Users:</b> chronic patients, elderly people, caregivers</li></ul></div>
+    <div class="b"><b>Key metrics</b><ul><li>Name accuracy (top-1)</li><li>Confident-but-wrong rate</li><li>Pharmacist minutes saved</li><li>On-time dose rate</li></ul></div>
     <div class="b"><b>Channels</b><ul><li>E-pharmacy partners hand out the app</li><li>Pharmacy counters</li><li>Diaspora Facebook groups</li></ul></div>
     <div class="b half"><b>Cost structure</b>Model hosting (GPU/CPU inference), SMS/voice gateway minutes, brand-DB upkeep, pharmacist reviewers for low-confidence lines, sales to pharmacies</div>
     <div class="b half3"><b>Revenue streams (prices are assumptions to validate)</b>
@@ -162,15 +162,16 @@
       <tr><td>Family plan (diaspora)</td><td><b>৳149 / month</b></td><td>1,000 families → ৳149k/mo</td></tr></table></div>
     <div class="b wide" style="display:flex;gap:50px;align-items:center;font-size:21px"><span><b style="display:inline">Year-1 target (illustrative):</b> ≈ ৳2.9 lakh / month</span><span><b style="display:inline">Est. inference cost:</b> under ৳0.5 per prescription → high gross margin</span><span><b style="display:inline">Core app:</b> free for patients. We never sell patient data</span></div>
   </div>
-  <div class="foot"><span>RxBondhu</span><span>6 / 7</span></div>
+  <div class="foot"><span>VeyRa</span><span>6 / 7</span></div>
 </section>
 
 <!-- 7. SDG + ROADMAP -->
 <section class="s">
   <div class="k">Impact &amp; path to scale</div>
-  <h2 style="margin-bottom:30px">SDG Target 3.8: access to safe, effective medicines for all.</h2>
+  <h2 style="margin-bottom:14px">SDG Target 3.8: access to safe, effective medicines for all.</h2>
+  <p style="font-size:24px;margin:0 0 26px">Indicator 3.8.2 tracks households crushed by out-of-pocket health costs, and ~¾ of that spending is medicines (PLOS ONE 2022). Every duplicate caught is money a family keeps.</p>
   <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:34px">
-    <div class="card"><h3>Prescriptions read correctly</h3><p>Top-1 accuracy on held-out real prescriptions; % auto-confirmed safely</p></div>
+    <div class="card"><h3>Prescriptions read correctly</h3><p>Top-1 accuracy on held-out prescriptions, and the confident-but-wrong rate</p></div>
     <div class="card"><h3>Duplicate medicines caught</h3><p>Count, and ৳ saved per patient from not buying the same generic twice</p></div>
     <div class="card"><h3>Doses taken on time</h3><p>On-time rate for patients with reminders vs their first two weeks</p></div>
   </div>
@@ -180,7 +181,7 @@
     <div class="card"><b>12–36 months</b><ul><li>Pharmacy chains nationwide</li><li>Plug into doctor e-prescription tools</li><li>Partner with NGO health-worker programmes</li></ul></div>
   </div>
   <p style="margin-top:36px;font-size:24px"><b style="color:var(--ink)">Team [TEAM NAME]:</b> [Name: ML] · [Name: backend] · [Name: frontend/design] · [Name: business &amp; research]</p>
-  <div class="foot"><span>RxBondhu · Code: github.com/Atef-ui/rxbondhu · Demo: atef-ui.github.io/rxbondhu</span><span>7 / 7</span></div>
+  <div class="foot"><span>VeyRa · Code: github.com/Atef-ui/veyra · Demo: atef-ui.github.io/veyra</span><span>7 / 7</span></div>
 </section>
 
 </body>
