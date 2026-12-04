@@ -180,6 +180,7 @@ Details: [`docs/architecture.md`](docs/architecture.md#privacy-safety-and-positi
 | Claude (Anthropic) | Drafting the static mockup, the scripted simulation, documentation, pitch deck layout and video script; desk research |
 | Google Fonts (Hind Siliguri, Inter, Caveat) | Typography in the mockup, simulation and deck |
 | Mermaid (rendered by GitHub) | Diagrams in this README |
+| Narakeet (text-to-speech) | The Bangla voice reminder in the simulation (`assets/reminder-bn.m4a`). It is AI-generated and labelled on screen |
 
 _Planned for the build round, and to be listed here as they are used:_ PyTorch, Hugging Face Transformers, OpenCV, RapidFuzz, FastAPI, PostgreSQL. Datasets: Doctor's Handwritten Prescription BD, RxHandBD, Image-to-Text Bilingual Dataset from Medical Prescriptions (licences to be checked before use).
 

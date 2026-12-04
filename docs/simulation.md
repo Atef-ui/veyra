@@ -72,7 +72,7 @@ Total length **2:58**, so the video stays under the 3:00 limit.
 5. Record the voice separately if that's easier. The chapter starts (0:00, 0:30, 1:35, 1:48, 2:25, 2:45) are fixed, so the narration lines up in the edit.
 6. Optional: put the camera in a corner for the intro (0:00–0:30) and close (2:45–2:58).
 
-**The Bangla audio clip.** The voice-reminder button only animates. Save a recording of the line as `assets/reminder-bn.mp3` and the simulation plays it at 1:19 automatically. If it's a text-to-speech voice, label it "AI-generated voice (TTS)" on screen and list the tool in the README (rule 7.2).
+**The Bangla audio clip.** At 1:19 the simulation plays `assets/reminder-bn.m4a`, an AI-generated voice made with Narakeet. The on-screen label "AI-generated voice (TTS · Narakeet)" and the README entry cover rule 7.2. To use a teammate's recording instead, replace that file and remove the label in `index.html`.
 
 ## Editing the simulation
 

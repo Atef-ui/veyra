@@ -52,7 +52,7 @@ The same script is in the team's Google Doc. Scene list, controls and recording 
 | 1:19 | The voice reminder plays | (Stay quiet. The audio clip plays.) রহিমা আপা, এখন সার্জেল খাওয়ার সময়। নাস্তার আগে একটা। |
 | 1:24 | Family view: 86% on time, a missed night dose | Her son Rafiq works in Dubai. For 149 taka a month, he sees whether Amma took her medicine, and gets an alert if she misses one. |
 
-**The Bangla audio at 1:19:** the button only animates. Have a teammate record the line on a phone and add it in editing, or save it as `assets/reminder-bn.mp3` in the repo and the simulation plays it by itself. If it's a text-to-speech voice, put "AI-generated voice (TTS)" on screen and list the tool in the README (rule 7.2).
+**The Bangla audio at 1:19:** the simulation plays the clip by itself (`assets/reminder-bn.m4a`, 4.7 seconds). It's an AI-generated voice made with Narakeet, so the label "AI-generated voice (TTS · Narakeet)" shows on screen while it plays, and the tool is listed in the README (rule 7.2). Stay quiet while it plays.
 
 ## 1:35–1:48 · Who pays first: e-pharmacies (Speaker B)
 
@@ -112,7 +112,7 @@ The same script is in the team's Google Doc. Scene list, controls and recording 
 ## Recording checklist
 
 - If you did the interviews, swap in the real quote at 0:21.
-- Record the Bangla audio line, or label a TTS clip as AI-generated and list the tool in the README.
+- The Bangla voice clip is already in the simulation, labelled as AI-generated and listed in the README. Nothing to record.
 - Rehearse once with the simulation playing, out loud, against the scene changes.
 - Record at 1080p, full screen, with the mouse away from the bottom edge so the controls stay hidden.
 - Check the final video is under 3:00 if you add anything in editing. Upload as Unlisted, test the link in a private window, and paste it into the README's "Video pitch" line.

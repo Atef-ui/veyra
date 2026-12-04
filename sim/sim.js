@@ -85,8 +85,8 @@
     v.classList.add('playing');
     later(4500, () => v.classList.remove('playing'));
     if (instant) return;
-    // Optional: drop a recorded clip at assets/reminder-bn.mp3 and it plays here.
-    try { audio = new Audio('assets/reminder-bn.mp3'); audio.play().catch(() => {}); } catch (e) { /* no clip: animation only */ }
+    // The Bangla reminder clip (AI-generated TTS, labelled on screen).
+    try { audio = new Audio('assets/reminder-bn.m4a'); audio.play().catch(() => {}); } catch (e) { /* no clip: animation only */ }
   }
 
   /* ---------- scene setup ---------- */
