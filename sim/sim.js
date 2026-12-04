@@ -275,6 +275,7 @@
     if (t >= TOTAL) seek(0);
     start.hidden = true;
     playing = true;
+    sim.classList.remove('reveal');
     $('#cPlay').textContent = '❚❚';
     poke();
   }
@@ -296,6 +297,19 @@
     if (dir > 0) { if (next < B.length) seek(B[next].t); return; }
     const i = ci >= 0 && t - B[ci].t > 1.5 ? ci : Math.max(0, ci - 1);
     seek(B[i].t);
+  }
+
+  let toastT = 0;
+  function toast(html) {
+    const el = $('#simToast');
+    el.innerHTML = html; el.classList.add('on');
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 3500);
+  }
+  function setClean(on, quiet) {
+    sim.classList.toggle('clean', on);
+    sim.classList.remove('reveal');
+    $('#cHide').textContent = on ? 'Show controls' : 'Clean';
+    if (on && !quiet) toast('Controls hidden. Press <kbd>H</kbd>, pause, or move the mouse to the bottom edge to bring them back.');
   }
 
   let idle = 0;
@@ -322,7 +336,8 @@
     const at = parseFloat((location.hash.match(/^#simulation=([\d.]+)/) || [])[1]);
     start.hidden = !isNaN(at);
     // #simulation=0&clean opens ready to record: no controls, no captions.
-    if (/clean/.test(location.hash)) sim.classList.add('clean', 'nocaps');
+    setClean(/clean/.test(location.hash), true);
+    if (/clean/.test(location.hash)) sim.classList.add('nocaps');
     seek(isNaN(at) ? 0 : at);
     if (/play/.test(location.hash)) play();
     if (!location.hash.startsWith('#simulation')) history.replaceState(null, '', '#simulation');
@@ -359,13 +374,17 @@
   $('#cPrev').addEventListener('click', () => step(-1));
   $('#cNext').addEventListener('click', () => step(1));
   $('#cCap').addEventListener('click', () => $('#cCap').classList.toggle('off', sim.classList.toggle('nocaps')));
-  $('#cHide').addEventListener('click', () => sim.classList.add('clean'));
+  $('#cHide').addEventListener('click', () => setClean(!sim.classList.contains('clean')));
   $('#cExit').addEventListener('click', close);
   $('#tbar').addEventListener('click', e => {
     const r = e.currentTarget.getBoundingClientRect();
     seek((e.clientX - r.left) / r.width * TOTAL);
   });
-  sim.addEventListener('mousemove', poke);
+  sim.addEventListener('mousemove', e => {
+    poke();
+    // Clean mode: the bar comes back while paused, or when the mouse is at the bottom edge.
+    if (sim.classList.contains('clean')) sim.classList.toggle('reveal', !playing || e.clientY > innerHeight - 90);
+  });
   addEventListener('resize', () => { if (!sim.hidden) fit(); });
 
   addEventListener('keydown', e => {
@@ -376,7 +395,7 @@
     else if (key === 'arrowleft') { e.preventDefault(); step(-1); }
     else if (key >= '1' && key <= '6') { start.hidden = true; seek(CH[+key - 1].t); }
     else if (key === 'c') $('#cCap').click();
-    else if (key === 'h') sim.classList.toggle('clean');
+    else if (key === 'h') setClean(!sim.classList.contains('clean'));
     else if (key === 'r') { seek(0); play(); }
     else if (key === 'escape') close();
   });

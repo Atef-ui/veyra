@@ -239,7 +239,11 @@ tr.newrow{animation:slidein .6s ease-out}
 .simstart kbd,.ctrl kbd{font:600 12px Inter;background:rgba(255,255,255,.14);border-radius:5px;padding:2px 6px}
 .ctrl{position:absolute;left:0;right:0;bottom:0;z-index:80;padding:24px 22px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;display:flex;align-items:center;gap:12px;font:600 14px Inter;transition:opacity .4s}
 .ctrl.fade{opacity:0}
-.sim.clean .ctrl{display:none}
+.sim.clean .ctrl{opacity:0;pointer-events:none}
+.sim.clean.reveal .ctrl{opacity:1;pointer-events:auto}
+.simtoast{position:absolute;left:50%;top:22px;transform:translateX(-50%);z-index:90;background:rgba(11,18,34,.9);color:#fff;font:600 14px Inter;padding:10px 16px;border-radius:10px;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+.simtoast.on{opacity:1}
+.simtoast kbd{font:600 12px Inter;background:rgba(255,255,255,.16);border-radius:5px;padding:2px 6px}
 .ctrl button{border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:8px;height:34px;min-width:34px;padding:0 10px;font:600 14px Inter}
 .ctrl button:hover{background:rgba(255,255,255,.24)}
 .ctrl button.off{opacity:.5}

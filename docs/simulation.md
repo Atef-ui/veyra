@@ -14,7 +14,7 @@ A full-screen, auto-playing walkthrough of the whole idea: problem → patient a
 | `←` `→` | Previous / next step |
 | `1`–`6` | Jump to a chapter |
 | `C` | Captions on/off |
-| `H` | Hide the control bar (for recording) |
+| `H` | Hide or show the control bar (for recording). While hidden, the bar also comes back when you pause and move the mouse, or when you move the mouse to the bottom edge |
 | `R` | Restart from 0:00 and play |
 | `Esc` | Back to the mockup |
 
