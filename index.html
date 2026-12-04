@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sim/sim.css">
 <style>
   :root{
     --paper:#F6F3EC; --card:#FFFFFF; --ink:#13213C; --muted:#5B6577; --line:#E4DFD3;
@@ -193,6 +194,7 @@
     <button data-view="pharmacy"><span data-bn>ফার্মেসি ড্যাশবোর্ড</span><span data-en>Pharmacy dashboard</span></button>
     <button data-view="about"><span data-bn>কীভাবে কাজ করে</span><span data-en>How it works</span></button>
   </nav>
+  <button class="simbtn" data-open-sim>▶ <span data-bn>৩ মিনিটের সিমুলেশন</span><span data-en>3-min simulation</span></button>
   <button class="lang" id="lang">English</button>
 </div></header>
 
@@ -200,6 +202,7 @@
   <span data-bn><b>রাউন্ড ১ স্ট্যাটিক মকআপ।</b> এখানে কোনো ব্যাকএন্ড বা এআই কোড নেই (নিয়ম ৫.৩)। সব ডেটা কাল্পনিক — শুধু ব্যবহারকারীর যাত্রা দেখানোর জন্য।</span>
   <span data-en><b>Round 1 static mockup.</b> No backend or AI code yet (rule 5.3). All data is illustrative and only shows the user flow.</span>
 </div></div>
+<div class="simcall"><button data-open-sim><span class="pl">▶</span><span><b><span data-bn>পুরো আইডিয়াটা ৩ মিনিটে দেখুন</span><span data-en>Watch the whole idea in 3 minutes</span></b><small><span data-bn>সমস্যা → রোগীর অ্যাপ → ফার্মেসি → এআই পাইপলাইন ধাপে ধাপে → SDG → রোডম্যাপ। স্ক্রিপ্টেড সিমুলেশন, কাল্পনিক ডেটা।</span><span data-en>Problem → patient app → pharmacy → the AI pipeline step by step → SDG → roadmap. A scripted simulation with illustrative data.</span></small></span></button></div>
 
 <main>
 <!-- ===================== PATIENT ===================== -->
@@ -375,10 +378,281 @@
 </section>
 </main>
 
+<!-- ===================== SIMULATION (theatre mode) =====================
+     A scripted 3-minute walkthrough for the Round 1 video. Every value below is
+     pre-written; nothing is read, matched or computed. Timings follow docs/video-script.md. -->
+<div class="sim" id="sim" hidden aria-label="VeyRa 3-minute simulation">
+  <div class="stage" id="stage">
+    <div class="chap"><span class="lg">V</span><span class="num" id="chapNum">01</span><span id="chapName">The problem</span></div>
+    <div class="badge-sim">Simulation · scripted, illustrative data · no AI running (Round 1)</div>
+
+    <!-- 1 · INTRO + PROBLEM (0:00–0:30) -->
+    <section class="sc" id="sc-intro">
+      <div class="title">
+        <div class="lg">V</div>
+        <h1>VeyRa</h1>
+        <p>AI that reads Bangladesh's handwritten prescriptions and keeps patients safe</p>
+        <div class="meta"><span>Team Methamorphosis</span><span>Aethermind 2026</span><span>2.2 Medical &amp; Healthcare</span><span>SDG 3.8</span></div>
+      </div>
+      <div class="probgrid">
+        <div data-k="rx">
+          <div class="bigrx">
+            <div class="hd">Dr. A. Rahman · MBBS, FCPS<small>Sample prescription · fictional</small></div>
+            <div class="rxs">℞</div>
+            <div class="w" data-w>Tab. Napa 500mg <i>1+0+1</i></div>
+            <div class="w" data-w>Cap. Sergel 20mg <i>1+0+0</i></div>
+            <div class="w" data-w>Tab. Mon~s 10 <i>0+0+1</i></div>
+            <div class="w" data-w>Tab. Fexo 120mg <i>0+0+1</i></div>
+            <div class="q" data-k="q">Which medicine is "Mon~s"? For how many days is Fexo?</div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat" data-k="s1"><div class="n"><span id="cnt48">0</span><small>sec</small></div><div><b>The average doctor visit in Bangladesh</b><p>Shortest primary-care consultations of 67 countries studied. No time to explain.</p><div class="src">Irving et al., BMJ Open 2017</div></div></div>
+          <div class="stat" data-k="s2"><div><div class="n red">46%</div><div class="dots" id="dots" style="margin-top:12px"></div></div><div><b>of 900 prescriptions had illegible handwriting</b><p>So the patient, or the pharmacy, guesses.</p><div class="src">Haque et al., J. Appl. Pharm. Sci. 2016</div></div></div>
+          <div class="stat" data-k="s3"><div class="n">~¾</div><div><b>of out-of-pocket health spending is medicines</b><p>A wrong guess means the wrong medicine, or the same one bought twice, paid by the family.</p><div class="src">HIES 2016–17 analysis, PLOS ONE 2022</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · PATIENT DEMO (0:30–1:35) -->
+    <section class="sc" id="sc-demo">
+      <div class="left">
+        <div class="rail" id="rail"><span>1 · Snap</span><span>2 · Read &amp; match</span><span>3 · Safety check</span><span>4 · Remind</span><span>5 · Family</span></div>
+        <div class="insight">
+          <div class="ins" data-i="meet">
+            <div class="k">Meet the patient</div>
+            <h2>Rahima has a new prescription she can't read.</h2>
+            <p>Her grandson photographs it on the family phone. VeyRa locates every handwritten line and reads it.</p>
+            <div class="persona"><div class="av">র</div><div><b>Rahima Khatun, 62</b><small>Rajshahi · shares a phone with her family · already takes Ace 500</small></div></div>
+            <div class="chips"><span class="ai">AI: line detection + handwriting recognition</span></div>
+          </div>
+          <div class="ins" data-i="match">
+            <div class="k">Read &amp; match</div>
+            <h2>Only registered Bangladeshi brands can come out.</h2>
+            <p>Each line is matched against the brand → generic database, and every match gets a confidence score.</p>
+            <div class="chips"><span>Napa 500 → Paracetamol · 97%</span><span>Sergel 20 → Esomeprazole · 95%</span><span>Fexo 120 → Fexofenadine · 93%</span></div>
+          </div>
+          <div class="ins amb" data-i="ask">
+            <div class="k">Not sure? It asks</div>
+            <h2>61% isn't good enough. VeyRa doesn't guess.</h2>
+            <p>"Mon~s 10" could be two registered brands. The patient checks the box and taps the right one, and that answer becomes a new training sample.</p>
+            <div class="chips"><span>Monas 10 · Montelukast</span><span>Montene 10 · Montelukast</span></div>
+          </div>
+          <div class="ins amb" data-i="missing">
+            <div class="k">Missing information</div>
+            <h2>No duration written? Flagged, never invented.</h2>
+            <p>The doctor didn't say how many days to take Fexo 120. VeyRa says so and sends Rahima to the pharmacist.</p>
+          </div>
+          <div class="ins warn" data-i="dup">
+            <div class="k">Duplicate caught</div>
+            <h2>Napa 500 and Ace 500 are the same medicine.</h2>
+            <p>Both are paracetamol. Hundreds of brand names hide the same generic, so duplicates slip through. VeyRa checks every new prescription against what she already takes.</p>
+            <div class="chips"><span>Ace 500 (current) = Paracetamol</span><span>Napa 500 (new) = Paracetamol</span></div>
+          </div>
+          <div class="ins" data-i="sched">
+            <div class="k">Remind, in Bangla</div>
+            <h2>"1+0+1, খাবার পরে" becomes a daily plan.</h2>
+            <p>Morning and night slots, before or after food, with reminders by app and SMS, also to a family phone. Voice calls for feature phones are planned.</p>
+          </div>
+          <div class="ins" data-i="voice">
+            <div class="k">Bangla voice reminder</div>
+            <h2>Spoken the way her family would say it.</h2>
+            <div class="bubble"><div class="wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>"রহিমা আপা, এখন সার্জেল খাওয়ার সময়। নাস্তার আগে একটা।"<small>"Rahima apa, it's time for Sergel. One before breakfast."</small></div>
+          </div>
+          <div class="ins" data-i="family">
+            <div class="k">Family plan · ৳149 / month</div>
+            <h2>Her son in Dubai can see that Amma took her medicine.</h2>
+            <p>On-time rate for the week, an alert when a dose is missed, and a refill reminder before Sergel runs out.</p>
+          </div>
+        </div>
+      </div>
+      <div id="phoneSlot"></div>
+    </section>
+
+    <!-- 3 · PHARMACY (1:35–1:48) -->
+    <section class="sc" id="sc-pharm">
+      <div class="laptop" data-k="lap">
+        <div class="lid"><div class="scrn">
+          <div class="ph-head"><div class="logo">V</div><b>VeyRa for e-pharmacies</b><small>· incoming prescription uploads</small><span class="price" data-k="price">API · ৳3 per prescription</span></div>
+          <div class="ph-kpis">
+            <div class="kpi"><small>Prescriptions today</small><b id="phToday">312</b></div>
+            <div class="kpi"><small>Auto-confirmed</small><b>71%</b></div>
+            <div class="kpi"><small>Missing dose/duration flagged</small><b>41</b></div>
+            <div class="kpi"><small>Duplicate generics caught</small><b id="phDup">14</b></div>
+          </div>
+          <div class="ph-grid">
+            <div class="panel" style="padding:6px 6px 0">
+              <table><thead><tr><th>Order</th><th>Area</th><th>Items</th><th>Read confidence</th><th>Status</th></tr></thead>
+              <tbody id="phRows">
+                <tr><td>#A-20417</td><td>Mirpur 10</td><td>3</td><td><span class="bar"><i style="width:96%"></i></span>96%</td><td><span class="chip ok">Confirmed</span></td></tr>
+                <tr><td>#A-20416</td><td>Uttara</td><td>6</td><td><span class="bar"><i style="width:92%"></i></span>92%</td><td><span class="chip miss">Duplicate</span></td></tr>
+                <tr><td>#A-20415</td><td>Chattogram</td><td>2</td><td><span class="bar"><i style="width:98%"></i></span>98%</td><td><span class="chip ok">Confirmed</span></td></tr>
+                <tr><td>#A-20414</td><td>Khulna Sadar</td><td>5</td><td><span class="bar"><i class="l" style="width:74%"></i></span>74%</td><td><span class="chip due">Review</span></td></tr>
+                <tr><td>#A-20413</td><td>Dhanmondi</td><td>3</td><td><span class="bar"><i style="width:95%"></i></span>95%</td><td><span class="chip ok">Confirmed</span></td></tr>
+              </tbody></table>
+            </div>
+            <div class="panel ph-panel" data-k="phpanel">
+              <h3>#A-20418 · Rajshahi · Rahima K.</h3>
+              <small style="color:var(--muted)">Pre-read by VeyRa. Only the amber lines need a human.</small>
+              <div style="margin-top:8px">
+                <div class="tline"><div><span class="hand">Tab. Napa 500 mg</span><br><b>Napa 500 mg</b> · Paracetamol</div><span class="chip ok">97% ✓</span></div>
+                <div class="tline"><div><span class="hand">Cap. Sergel 20 mg</span><br><b>Sergel 20 mg</b> · Esomeprazole</div><span class="chip ok">95% ✓</span></div>
+                <div class="tline" id="phA1"><div><span class="hand">Tab. Mon~s 10</span><br><b>Monas 10?</b> · alt: Montene 10</div><span class="chip due">61%</span></div>
+                <div class="tline" id="phA2"><div><span class="hand">Tab. Fexo 120 mg</span><br><b>Fexo 120 mg</b> · <span style="color:#8A5A07">duration not written</span></div><span class="chip due">93%</span></div>
+              </div>
+              <div class="ph-sum" data-k="phsum"><span class="big2">2 of 4</span><span>lines need a pharmacist, instead of typing up all 4.<br><span style="color:var(--coral)">⚠ Duplicate paracetamol with Ace 500 (earlier order)</span></span></div>
+            </div>
+          </div>
+        </div></div>
+        <div class="base"></div>
+      </div>
+    </section>
+
+    <!-- 4 · ARCHITECTURE (1:48–2:25) -->
+    <section class="sc" id="sc-arch">
+      <div class="hd2"><h2>Under the hood: one handwritten line, step by step</h2><p>Planned pipeline, built in the 11–20 December build round. Tracing the line <span class="hand" style="font-size:26px">Tab. Mon~s 10 · 0+0+1 — ১ মাস</span></p></div>
+      <div class="nodes" id="nodes">
+        <div class="node"><div class="i">01</div><b>Pre-process</b><small>deskew, crop, blur check · OpenCV</small></div>
+        <div class="node"><div class="i">02</div><b>Line detection</b><small>pretrained text detector</small></div>
+        <div class="node"><div class="i">03</div><b>Handwriting model</b><small>TrOCR / CRNN, fine-tuned on BD data</small></div>
+        <div class="node"><span class="own">OURS</span><div class="i">04</div><b>Lexicon matching</b><small>brand DB + confidence</small></div>
+        <div class="node"><span class="own">OURS</span><div class="i">05</div><b>Sig parser</b><small>1+0+1, Bangla numerals</small></div>
+        <div class="node"><span class="own">OURS</span><div class="i">06</div><b>Safety checks</b><small>missing info · duplicates</small></div>
+        <div class="node"><span class="own">OURS</span><div class="i">07</div><b>Human confirm</b><small>corrections → training data</small></div>
+        <div class="node"><div class="i">08</div><b>Reminders</b><small>app · SMS · voice later</small></div>
+      </div>
+      <div class="detail">
+        <div class="dp" data-d="1">
+          <div><div class="lbl">Phone photo (crop)</div><span class="crop raw">Tab. Mon~s 10 <i>0+0+1</i></span></div><div class="arrow">→</div>
+          <div><div class="lbl">Cleaned line image</div><span class="crop">Tab. Mon~s 10 <i>0+0+1</i></span><div class="chk"><span>✓ deskewed</span><span>✓ contrast fixed</span><span>✓ sharp enough, no retake needed</span></div></div>
+          <div class="note">Too blurry or dark? The app asks for a retake <b>before</b> anything is read.</div>
+        </div>
+        <div class="dp" data-d="2">
+          <div><div class="lbl">Full prescription</div><div class="minirx"><div>Tab. Napa 500mg 1+0+1</div><div>Cap. Sergel 20mg 1+0+0</div><div class="am">Tab. Mon~s 10 0+0+1</div><div>Tab. Fexo 120mg 0+0+1</div></div></div><div class="arrow">→</div>
+          <div><div class="lbl">Detected</div><div class="clist"><div><i>▭</i>4 medicine lines found</div><div><i>▭</i>Each line cropped and sent to the reader separately</div><div><i>▭</i>Header (doctor, chamber) skipped, never stored</div></div></div>
+          <div class="note">A pretrained text detector. We tune it, we don't build it from scratch.</div>
+        </div>
+        <div class="dp" data-d="3">
+          <div><div class="lbl">Line image</div><span class="crop">Tab. Mon~s 10</span></div><div class="arrow">→</div>
+          <div><div class="lbl">Top-k guesses from the handwriting model</div><div class="tk" id="tk3">
+            <div class="r"><span>"Monas 10"</span><span class="b"><i data-w="41"></i></span><span>0.41</span></div>
+            <div class="r"><span>"Monos 10"</span><span class="b"><i data-w="23"></i></span><span>0.23</span></div>
+            <div class="r"><span>"Mons 10"</span><span class="b"><i data-w="14"></i></span><span>0.14</span></div>
+            <div class="r"><span>"Montene 10"</span><span class="b"><i data-w="9"></i></span><span>0.09</span></div></div></div>
+          <div class="note">Fine-tuned during the build round on public Bangladeshi datasets. Raw guesses can be anything, even words that aren't medicines.</div>
+        </div>
+        <div class="dp" data-d="4">
+          <div><div class="lbl">Guesses</div><div class="clist"><div>"Monas 10" · "Monos 10"</div><div>"Mons 10" · "Montene 10"</div></div></div><div class="arrow">→</div>
+          <div><div class="lbl">Constrained to registered brands (edit distance + phonetics + strength)</div><div class="tk" id="tk4">
+            <div class="r"><span>Monas 10</span><span class="b"><i class="l" data-w="61"></i></span><span>61%</span></div>
+            <div class="r"><span>Montene 10</span><span class="b"><i class="x" data-w="22"></i></span><span>22%</span></div>
+            <div class="r rej"><span>"Monos 10"</span><small>not a registered brand → can never be shown</small><span></span></div></div>
+            <div class="thr"><span class="lab">below 90% → ask a human</span><span class="me">61%</span><span class="mk"></span></div></div>
+          <div class="note"><b>Our own algorithm and brand → generic database.</b> It only outputs real registered medicines, and it knows when it's unsure.</div>
+        </div>
+        <div class="dp" data-d="5">
+          <div><div class="lbl">Handwritten directions</div><div class="sig-in"><span>0+0+1</span><span>— ১ মাস</span></div><div class="sig-in" style="margin-top:10px"><span>1+0+1 (খাবার পরে) — ৫ দিন</span></div></div><div class="arrow">→</div>
+          <div><div class="lbl">Structured schedule</div><div class="code"><span class="k2">Monas 10</span>  morning <span class="s2">0</span> · noon <span class="s2">0</span> · night <span class="s2">1</span>
+          duration <span class="s2">30 days</span>
+<span class="k2">Napa 500</span>  morning <span class="s2">1</span> · noon <span class="s2">0</span> · night <span class="s2">1</span>
+          food <span class="s2">after</span> · duration <span class="s2">5 days</span></div></div>
+          <div class="note">Handles Bangla numerals, "চলবে" (continue), and mixed Bangla/English shorthand.</div>
+        </div>
+        <div class="dp" data-d="6">
+          <div><div class="lbl">Rules from drug reference data</div><div class="clist"><div><i>①</i>Dose, frequency, duration present?</div><div><i>②</i>Same generic twice (this ℞ + current meds)?</div><div><i>③</i>Above maximum daily dose?</div></div></div><div class="arrow">→</div>
+          <div><div class="lbl">Results for Rahima's prescription</div><div class="clist">
+            <div><i>✓</i>Monas 10: dose and duration present</div>
+            <div class="a"><i>⚠</i>Fexo 120: duration missing → flagged, not guessed</div>
+            <div class="w"><i>⚠</i>Napa 500 + Ace 500 (current): both paracetamol → duplicate</div>
+            <div><i>✓</i>No other duplicate generics</div></div></div>
+          <div class="note">Deterministic checks, not an LLM's memory, so every warning can be traced to a rule.</div>
+        </div>
+        <div class="dp" data-d="7">
+          <div><div class="lbl">Low-confidence line</div><span class="crop">Tab. Mon~s 10</span><div class="chk"><span style="background:var(--amber-soft);color:#8A5A07">61% · asked the patient</span></div></div><div class="arrow">→</div>
+          <div><div class="lbl">Data flywheel</div><div class="fly"><span>Patient taps <b>Monas 10</b></span><em>→</em><span class="g">new labelled sample</span><em>→</em><span>next fine-tuning run</span><em>→</em><span class="g">fewer questions next time</span></div></div>
+          <div class="note">Pharmacists on the dashboard correct lines too. Every correction makes the reader better on real Bangladeshi handwriting.</div>
+        </div>
+        <div class="dp" data-d="8">
+          <div><div class="lbl">Confirmed schedule</div><div class="clist"><div>🌅 Sergel 20 · Napa 500</div><div>🌙 Napa 500 · Monas 10 · Fexo 120</div></div></div><div class="arrow">→</div>
+          <div><div class="lbl">Reminders</div><div class="clist"><div><i>📱</i>App notification with Bangla audio</div><div><i>✉️</i>SMS, also to a family phone</div><div style="color:var(--muted)"><i>📞</i>Voice call for feature phones (planned)</div><div><i>👪</i>Missed dose → alert to family plan</div></div></div>
+          <div class="note">Reminders run on a scheduler. The patient can delete the photo once the schedule is confirmed.</div>
+        </div>
+      </div>
+      <div class="stack" data-k="stack"><span class="lb">Stack</span><span class="t">React PWA</span><span class="t">FastAPI</span><span class="t">PyTorch</span><span class="t">OpenCV</span><span class="t">RapidFuzz</span><span class="t">PostgreSQL</span><span class="p">🔒 Own servers · real prescriptions never go to outside AI APIs</span></div>
+    </section>
+
+    <!-- 5 · SDG (2:25–2:45) -->
+    <section class="sc" id="sc-sdg">
+      <div class="sdg">
+        <div class="sdgtile" data-k="tile"><div class="n">3</div><b>Good health and well-being</b><div class="tg">Target 3.8<small>Access to safe, effective, affordable medicines for all</small></div></div>
+        <div class="sdgr">
+          <h2 data-k="h">Every duplicate caught is money a family keeps.</h2>
+          <div class="donut" data-k="d"><div class="ring"></div><p><b>Indicator 3.8.2</b> tracks households with large out-of-pocket health spending. About three-quarters of that spending is medicines.<small>HIES 2016–17 analysis, PLOS ONE 2022</small></p></div>
+          <div class="meas">
+            <div class="card" data-k="m1"><div class="e">🎯</div><b>Prescriptions read correctly</b><p>Top-1 accuracy on held-out prescriptions, and the confident-but-wrong rate</p></div>
+            <div class="card" data-k="m2"><div class="e">৳</div><b>Duplicates caught</b><p>Count, and taka saved per patient by not buying the same generic twice</p></div>
+            <div class="card" data-k="m3"><div class="e">⏰</div><b>Doses taken on time</b><p>On-time rate with reminders, compared with the first two weeks</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · FUTURE (2:45–3:00) -->
+    <section class="sc" id="sc-future">
+      <div class="road2">
+        <h2 data-k="h">From one pilot in Dhaka to pharmacies nationwide</h2>
+        <div class="cols">
+          <div class="col" data-k="c1"><div class="w">0–3 months</div><b>Pilot</b><ul><li>Demo Day MVP</li><li>1 e-pharmacy + 10 pharmacies in Dhaka</li><li>Publish accuracy numbers</li></ul></div>
+          <div class="col" data-k="c2"><div class="w">3–12 months</div><b>Grow</b><ul><li>2–3 e-pharmacy API contracts</li><li>Family plan via diaspora channels</li><li>Chattogram, Rajshahi, Khulna</li></ul></div>
+          <div class="col" data-k="c3"><div class="w">12–36 months</div><b>Scale</b><ul><li>Pharmacy chains nationwide</li><li>Plug into doctors' e-prescription tools</li><li>NGO health-worker programmes</li></ul></div>
+        </div>
+        <div class="rev" data-k="rev">
+          <span class="lb">Who pays</span>
+          <div><b>E-pharmacy / chain API</b><span>৳3 per prescription</span></div>
+          <div><b>Pharmacy counter plan</b><span>৳499 / month</span></div>
+          <div><b>Family plan (diaspora)</b><span>৳149 / month</span></div>
+          <div class="free"><b>Patients</b><span>Core app free · data never sold</span></div>
+        </div>
+        <p class="revnote" data-k="rev2">Prices are assumptions to validate in the pilot. Pitch deck, slide 6.</p>
+      </div>
+      <div class="endcard" data-k="end">
+        <div class="lg">V</div>
+        <h1>VeyRa</h1>
+        <div class="tl">Every prescription, understood.</div>
+        <div class="links"><span>atef-ui.github.io/veyra</span><span>github.com/Atef-ui/veyra</span></div>
+        <div class="tm">Team Methamorphosis · Aethermind 2026</div>
+        <div class="dis">Reads and reminds · not medical advice · all prescriptions shown are fictional</div>
+      </div>
+    </section>
+
+    <div class="cur" id="cur"><svg viewBox="0 0 24 24"><path d="M4 2l16 9.5-7 1.6 4 7.4-2.9 1.5-4-7.5L4 19z" fill="#fff" stroke="#13213C" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+    <div class="subs" id="subs"></div>
+  </div>
+
+  <div class="simstart" id="simStart"><div class="bx">
+    <h2>VeyRa · 3-minute simulation</h2>
+    <p>A scripted walkthrough of the whole idea, timed to the video script: problem, patient app, pharmacy dashboard, architecture, SDG and roadmap. All data is pre-written and illustrative.</p>
+    <button class="go" id="simGo" aria-label="Play">▶</button>
+    <div class="keys"><kbd>Space</kbd> play/pause · <kbd>←</kbd> <kbd>→</kbd> step · <kbd>1</kbd>–<kbd>6</kbd> chapters · <kbd>C</kbd> captions · <kbd>H</kbd> hide controls for recording · <kbd>Esc</kbd> exit</div>
+  </div></div>
+
+  <div class="ctrl" id="ctrl">
+    <button id="cPlay" title="Play/pause (Space)">❚❚</button>
+    <button id="cPrev" title="Previous step (←)">⏮</button>
+    <button id="cNext" title="Next step (→)">⏭</button>
+    <span class="time" id="cTime">0:00 / 3:00</span>
+    <div class="tbar" id="tbar"><div class="fill" id="tfill"></div></div>
+    <button id="cCap" title="Captions (C)">CC</button>
+    <button id="cHide" title="Hide controls for recording (H)">Clean</button>
+    <button id="cExit" title="Exit (Esc)">✕</button>
+  </div>
+</div>
+
 <footer>VeyRa · Aethermind 2026 · <span data-bn>স্ট্যাটিক মকআপ, MIT লাইসেন্স · পড়ে ও মনে করায়, চিকিৎসা পরামর্শ নয়</span><span data-en>Static mockup, MIT licensed · Reads and reminds; not medical advice</span></footer>
 
 <script>
   // UI-only state for the static mockup. No data processing, no network calls.
+  // sim/sim.js plays a pre-written 3-minute timeline on top of these screens.
   const order = ['home','scan','review','schedule','family'];
   let scanTimers = [];
 
@@ -429,11 +703,24 @@
     document.getElementById('lang').textContent = en ? 'বাংলা' : 'English';
   });
 
+  // Used by sim/sim.js to jump the phone to the end of the scan animation.
+  function finishScan(){
+    scanTimers.forEach(clearTimeout); scanTimers = [];
+    document.querySelectorAll('#rx .ln').forEach(l => l.classList.add('hit'));
+    document.querySelectorAll('#prog .prow').forEach(r => r.classList.add('done'));
+    document.getElementById('scanCount').textContent = '4/4';
+    const btn = document.getElementById('toReview');
+    btn.style.opacity = 1; btn.style.pointerEvents = 'auto';
+    document.getElementById('scanbar').style.display = 'none';
+  }
+  window.veyra = { go, finishScan };
+
   document.getElementById('play').addEventListener('click', () => {
     const v = document.getElementById('voice');
     v.classList.add('playing');
     setTimeout(() => v.classList.remove('playing'), 3000);
   });
 </script>
+<script src="sim/sim.js"></script>
 </body>
 </html>

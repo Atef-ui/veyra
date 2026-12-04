@@ -9,6 +9,8 @@
 
 Lines in quotes are spoken. **[Brackets]** say what to show or click.
 
+> **Easiest way to record: the simulation.** Open https://atef-ui.github.io/veyra/#simulation=0&clean full screen, start recording and press `Space`. It plays the whole script below by itself, scene by scene, with the same timestamps, so nobody has to click during the take. Read the lines as the scenes change. Scene list, controls and recording tips: [`simulation.md`](simulation.md). The click-by-click instructions below are the manual fallback.
+
 ## How the script follows the rulebook
 
 | Rule 3.3 slot | What the rulebook asks for | Where the script covers it |
@@ -60,7 +62,7 @@ Before recording: open the mockup, stay on the **Patient app** tab and switch th
 | 2:13 | **[Point at the Safety & privacy card.]** | **B:** "It runs on React, FastAPI, PyTorch and Postgres, on our own servers, so real prescriptions never reach outside AI services. We'll publish our accuracy, including how often it's confidently wrong." |
 | 2:25 | | |
 
-**The audio clip:** the button in the mockup only animates and plays no sound. Have a teammate record the Bangla line and add it while editing. If you use a text-to-speech voice instead, put a caption on screen, "AI-generated voice (TTS)", and list the tool in the README (rule 7.2).
+**The audio clip:** the button in the mockup only animates and plays no sound. Have a teammate record the Bangla line and add it while editing, or save it as `assets/reminder-bn.mp3` and the simulation plays it at 1:19 by itself. If you use a text-to-speech voice instead, put a caption on screen, "AI-generated voice (TTS)", and list the tool in the README (rule 7.2).
 
 ---
 
