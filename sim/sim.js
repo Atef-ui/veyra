@@ -130,48 +130,48 @@
   /* ---------- the timeline (seconds) ---------- */
   const B = [
     // 01 · Introduction (0:00–0:30)
-    { t: 0, scene: 'intro', cap: "We're team Methamorphosis, and this is VeyRa: AI that reads Bangladesh's handwritten prescriptions and keeps patients safe." },
-    { t: 9, cap: 'The average doctor visit here lasts 48 seconds.', run() {
+    { t: 0, scene: 'intro', cap: "Hi, we're team Methamorphosis, and this is VeyRa. You take a photo of a handwritten prescription, and VeyRa tells you, in Bangla, what the doctor wrote." },
+    { t: 9, cap: "In Bangladesh, a doctor's visit lasts 48 seconds. On average.", run() {
         $('#sc-intro').classList.add('prob');
         later(300, () => { k('intro', 'rx'); $$('#sc-intro [data-w]').forEach((w, i) => later(500 + i * 650, () => w.classList.add('in'))); });
         later(700, () => { k('intro', 's1'); countTo($('#cnt48'), 48, 1400); });
       } },
-    { t: 14, cap: 'The patient leaves with a handwritten slip, and in one study of 900 prescriptions, 46% were illegible.', run() {
+    { t: 14, cap: "You walk out with a slip like this. In one study of 900 prescriptions, almost half were illegible.", run() {
         k('intro', 's2');
         $$('#dots i').slice(0, 46).forEach((d, i) => later(400 + i * 22, () => d.classList.add('r')));
       } },
-    { t: 21, cap: 'So the patient or the pharmacy guesses.', run() { k('intro', 'q'); } },
-    { t: 24, cap: "A wrong guess means the wrong medicine, or the same medicine bought twice, paid for from the family's own pocket.", run() { k('intro', 's3'); } },
+    { t: 21, cap: "So what is \"Mon-something 10\"? Nobody's sure. The pharmacy guesses.", run() { k('intro', 'q'); } },
+    { t: 24, cap: "A wrong guess means the wrong medicine, or the same one bought twice. And the family pays for it.", run() { k('intro', 's3'); } },
 
     // 02 · How it works: patient app (0:30–1:35)
-    { t: 30, scene: 'demo', cap: 'Meet Rahima, 62, in Rajshahi. Her grandson photographs her prescription on the family phone.', run() {
+    { t: 30, scene: 'demo', cap: "This is Rahima. She's 62, she lives in Rajshahi, and her grandson snaps her prescription on the family phone.", run() {
         ins('meet'); rail(0);
         later(2200, () => click(ph('#s-home .cta'), () => screen('scan'), .3, .5));
       } },
-    { t: 37, cap: 'VeyRa reads each line and matches it only against medicines registered in Bangladesh. Every match gets a confidence score.', run() {
+    { t: 37, cap: "VeyRa reads each line and checks it against medicines registered in Bangladesh. Every match gets a confidence score.", run() {
         rail(1);
         click(ph('#toReview'), () => { screen('review'); ins('match'); later(900, () => pointTo(ph('#s-review .med .conf'), .2, .6)); });
         later(4200, () => pointTo($$('#s-review .med .conf', phone())[1], .2, .6));
       } },
-    { t: 45, cap: "When it isn't sure, like this line at 61%, it doesn't guess. It asks.", run() {
+    { t: 45, cap: "This one? Only 61% sure. So VeyRa doesn't guess. It asks Rahima to check the box.", run() {
         ins('ask');
         const low = ph('#s-review .med.low');
         scrollPhone(low, 150);
         later(500, () => { hl(low, 'amb'); click($('.opt', low), () => $('.opt', low).classList.add('sel'), .5, .55); });
       } },
-    { t: 51, cap: "When the doctor didn't write how many days, VeyRa flags it and sends her to the pharmacist instead of inventing an answer.", run() {
+    { t: 51, cap: "Here, the doctor never wrote how many days. VeyRa won't invent a number. It tells her to ask the pharmacist.", run() {
         ins('missing');
         const meds = $$('#s-review .med', phone()), fexo = meds[meds.length - 1];
         scrollPhone(fexo, 120);
         later(600, () => { hl(fexo, 'amb'); pointTo($('.tag.missing', fexo), .6, .6); });
       } },
-    { t: 60, cap: 'Rahima already takes Ace 500. The new Napa 500 is the same drug, paracetamol. VeyRa catches the duplicate before she doubles her dose.', run() {
+    { t: 60, cap: "Rahima already takes Ace 500. Napa 500 is a different brand of the same paracetamol. VeyRa flags it before she doubles her dose.", run() {
         ins('dup'); rail(2);
         const al = ph('#s-review .alert');
         scrollPhone(al, 70);
         later(600, () => { hl(al, 'warn'); pointTo(al, .75, .7); });
       } },
-    { t: 70, cap: 'It turns 1+0+1, <i>khabar pore</i>, into a morning and night plan, and reminds her in Bangla by app and SMS.', run() {
+    { t: 70, cap: "Then \"1+0+1, <i>khabar pore</i>\" becomes a simple plan: one in the morning, one at night, after food. Reminders come by app and SMS.", run() {
         ins('sched'); rail(3); hl(null);
         const btn = ph('#s-review .primary');
         scrollPhone(btn, 300);
@@ -184,14 +184,14 @@
         scrollPhone(v, 260);
         later(500, () => click(ph('#play'), voice));
       } },
-    { t: 84, cap: 'Her son Rafiq in Dubai pays 149 taka a month to see whether Amma took her medicine, and gets an alert when she misses a dose.', run() {
+    { t: 84, cap: "Her son Rafiq works in Dubai. For 149 taka a month, he sees whether Amma took her medicine, and gets an alert if she misses one.", run() {
         ins('family'); rail(4);
         click(ph('.bnav button[data-go="family"]'), () => screen('family'));
         later(4000, () => { const a = $('.dose', $$('#s-family .card', phone())[1]); hl(a, 'warn'); pointTo(a, .6, .5); });
       } },
 
     // 03 · For pharmacies (1:35–1:48)
-    { t: 95, scene: 'pharm', cap: 'Our first paying customers are e-pharmacies. Today their staff type up every prescription.', run() {
+    { t: 95, scene: 'pharm', cap: "Who pays first? E-pharmacies. Right now their staff type up every prescription by hand.", run() {
         k('pharm', 'lap');
         later(1500, () => {
           const tr = document.createElement('tr');
@@ -205,7 +205,7 @@
           });
         });
       } },
-    { t: 100, cap: 'Our API pre-reads each one for three taka, so they only check the amber lines.', run() {
+    { t: 100, cap: "With VeyRa, each upload arrives already read, for three taka. The pharmacist checks the two amber lines instead of typing all four.", run() {
         k('pharm', 'phpanel');
         later(500, () => { $('#phA1').style.background = '#FFF3DC'; $('#phA2').style.background = '#FFF3DC'; });
         later(1400, () => k('pharm', 'price'));
@@ -213,27 +213,27 @@
       } },
 
     // 04 · Architecture & tech (1:48–2:25)
-    { t: 108, scene: 'arch', cap: 'Now the architecture. The photo is cleaned up with OpenCV.', run() { node(1); } },
-    { t: 112, cap: 'A line detector finds each medicine,', run() { node(2); } },
-    { t: 116, cap: 'and a handwriting model, which we fine-tune in the build round on public Bangladeshi datasets, reads it.', run() { node(3); } },
-    { t: 122, cap: "Then come the parts we build ourselves, and why this isn't a ChatGPT wrapper: a brand-to-generic database, a matcher with confidence scores,", run() { node(4); } },
-    { t: 127, cap: 'a Bangla dose parser,', run() { node(5); } },
-    { t: 130, cap: 'and the safety checks.', run() { node(6); } },
-    { t: 134, cap: 'It runs on React, FastAPI, PyTorch and Postgres, on our own servers, so real prescriptions never reach outside AI services.', run() { node(7); later(600, () => k('arch', 'stack')); } },
-    { t: 140, cap: "We'll publish our accuracy, including how often it's confidently wrong.", run() { node(8); } },
+    { t: 108, scene: 'arch', cap: "Quick look under the hood. OpenCV cleans up the photo,", run() { node(1); } },
+    { t: 112, cap: "a line detector finds each medicine,", run() { node(2); } },
+    { t: 116, cap: "and a handwriting model reads it. We'll fine-tune that model on Bangladeshi prescription data during the build round.", run() { node(3); } },
+    { t: 122, cap: "The rest is our own work, not a ChatGPT wrapper. The matcher only accepts registered brands.", run() { node(4); } },
+    { t: 127, cap: "A Bangla dose parser reads \"1+0+1\".", run() { node(5); } },
+    { t: 130, cap: "Safety rules catch missing doses and duplicates.", run() { node(6); } },
+    { t: 134, cap: "Every correction becomes new training data. It runs on React, FastAPI, PyTorch and Postgres, on our own servers.", run() { node(7); later(600, () => k('arch', 'stack')); } },
+    { t: 140, cap: "On Demo Day we'll show our accuracy, including how often it's confidently wrong.", run() { node(8); } },
 
     // 05 · SDG (2:25–2:45)
-    { t: 145, scene: 'sdg', cap: 'VeyRa supports SDG target 3.8: safe, affordable medicines.', run() { k('sdg', 'tile'); later(500, () => k('sdg', 'h')); } },
-    { t: 149, cap: "Medicines are three-quarters of families' out-of-pocket health spending, which indicator 3.8.2 tracks.", run() { k('sdg', 'd'); } },
-    { t: 155, cap: "We'll measure prescriptions read correctly,", run() { k('sdg', 'm1'); } },
-    { t: 158, cap: 'taka saved by catching duplicates,', run() { k('sdg', 'm2'); } },
-    { t: 161, cap: 'and doses taken on time.', run() { k('sdg', 'm3'); } },
+    { t: 145, scene: 'sdg', cap: "Our goal is SDG target 3.8: medicines people can afford and trust.", run() { k('sdg', 'tile'); later(500, () => k('sdg', 'h')); } },
+    { t: 149, cap: "About three-quarters of what families here pay out of pocket for health goes on medicines. Indicator 3.8.2 tracks that.", run() { k('sdg', 'd'); } },
+    { t: 155, cap: "So we'll measure prescriptions read correctly,", run() { k('sdg', 'm1'); } },
+    { t: 158, cap: "taka saved by catching duplicates,", run() { k('sdg', 'm2'); } },
+    { t: 161, cap: "and doses taken on time.", run() { k('sdg', 'm3'); } },
 
     // 06 · Future plan (2:45–2:58)
-    { t: 165, scene: 'future', cap: 'We launch with one e-pharmacy and ten pharmacies in Dhaka,', run() { k('future', 'h'); later(300, () => k('future', 'c1')); } },
-    { t: 168, cap: 'grow through e-pharmacy contracts and families abroad,', run() { k('future', 'c2'); } },
-    { t: 170.5, cap: 'then reach pharmacy chains nationwide.', run() { k('future', 'c3'); later(900, () => { k('future', 'rev'); k('future', 'rev2'); }); } },
-    { t: 173, cap: 'VeyRa: every prescription, understood. Thank you.', run() { k('future', 'end'); } },
+    { t: 165, scene: 'future', cap: "We start in Dhaka with one e-pharmacy and ten pharmacies,", run() { k('future', 'h'); later(300, () => k('future', 'c1')); } },
+    { t: 168, cap: "then sign more e-pharmacies and reach families abroad,", run() { k('future', 'c2'); } },
+    { t: 170.5, cap: "then pharmacy chains across the country.", run() { k('future', 'c3'); later(900, () => { k('future', 'rev'); k('future', 'rev2'); }); } },
+    { t: 173, cap: "VeyRa. Every prescription, understood. Thank you!", run() { k('future', 'end'); } },
   ];
 
   function fire(b) {

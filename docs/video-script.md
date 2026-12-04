@@ -1,120 +1,127 @@
-# VeyRa: 3-minute video pitch script (rule 3.3 time plan)
+# VeyRa: 3-minute video pitch script
 
-**Team:** Methamorphosis
-**Format:** screen recording of the deployed mockup (https://atef-ui.github.io/veyra/), with the speakers' faces in a corner for the intro and the close.
-**Length:** 3:00 max, aim for 2:50. Upload to YouTube as **Unlisted**.
-**Speakers:** **A** does the intro, SDG and close. **B** does the demo. With only one speaker, A reads everything.
-**Pace:** about 140 words a minute. Each section's word count fits its time slot.
-**Name:** agree on one way to say "VeyRa" before recording and use it every time.
+**3-minute video pitch script** · Team Methamorphosis · Aethermind 2026, Round 1 · Category 2.2 Medical & Healthcare · SDG target 3.8
 
-Lines in quotes are spoken. **[Brackets]** say what to show or click.
+**Record from:** the simulation at [atef-ui.github.io/veyra/#simulation=0&clean](https://atef-ui.github.io/veyra/#simulation=0&clean). It plays the whole video by itself, so nobody clicks during the take. You just talk.
+**Length:** 2:58, so it stays under the 3:00 limit. Upload to YouTube as Unlisted.
+**Speakers:** A does the intro, the SDG part and the close. B does Rahima's story, the pharmacy and the tech. With one speaker, A reads everything.
+**How to read it:** explain VeyRa the way you'd explain it to a friend, not like a presentation. Short sentences, a pause at every full stop, and say "VeyRa" the same way every time (agree on it first).
+**Timing:** the times below are when the simulation changes the screen. Start each line when you see the change. If you finish early, stay quiet until the next change.
 
-> **Easiest way to record: the simulation.** Open https://atef-ui.github.io/veyra/#simulation=0&clean full screen, start recording and press `Space`. It plays the whole script below by itself, scene by scene, with the same timestamps, so nobody has to click during the take. Read the lines as the scenes change. Scene list, controls and recording tips: [`simulation.md`](simulation.md). The click-by-click instructions below are the manual fallback.
+The same script is in the team's Google Doc. Scene list, controls and recording tips: [`simulation.md`](simulation.md).
 
-## How the script follows the rulebook
+## How to record
 
-| Rule 3.3 slot | What the rulebook asks for | Where the script covers it |
+1. Open [atef-ui.github.io/veyra/#simulation=0&clean](https://atef-ui.github.io/veyra/#simulation=0&clean) in Chrome and go full screen.
+2. Start the screen recorder at 1080p, then press Space.
+3. Talk along while it plays, or record the voice afterwards and line it up in editing. The chapters start at 0:00, 0:30, 1:35, 1:48, 2:25 and 2:45.
+4. For a camera corner, film Speaker A during the intro (0:00–0:30) and the close (2:45–2:58).
+5. Lost your place? Press H to bring the controls back, or Space to pause.
+
+## How the script follows the rulebook (section 3.3)
+
+| Time | The rulebook asks for | What's on screen |
 |---|---|---|
-| 0:00–0:30 Introduction | Team name, product name, main problem | Team Methamorphosis, VeyRa and its title, the 48-second visit and 46% illegible prescriptions |
-| 0:30–2:25 How it works & tech | How the product works, system architecture, technology used | Demo of the patient flow and pharmacy dashboard (0:30–1:48), then the pipeline, the parts we build ourselves, and the stack (1:48–2:25) |
-| 2:25–2:45 UN Goal (SDG) | How the product helps the chosen SDG target number | Target 3.8 and indicator 3.8.2, with three measurable numbers |
-| 2:45–3:00 Future plan | How it launches in the market and grows | Dhaka pilot → e-pharmacy contracts and diaspora families → pharmacy chains nationwide |
+| 0:00–0:30 Introduction | Team name, product name, main problem | Title card, then the 48-second visit, 46% illegible prescriptions and the cost to families |
+| 0:30–2:25 How it works & tech | How the product works, system architecture, technology used | Rahima's app (0:30), the e-pharmacy dashboard (1:35), then one handwritten line traced through the whole pipeline, with the stack (1:48) |
+| 2:25–2:45 UN Goal (SDG) | How the product helps the chosen SDG target number | SDG 3 tile, target 3.8, indicator 3.8.2 and the three things we'll measure |
+| 2:45–3:00 Future plan | How it launches in the market and grows | Roadmap, who pays, end card. The video ends at 2:58 |
 
----
+## 0:00–0:30 · Introduction (Speaker A)
 
-## 0:00 – 0:30 · Introduction: team, product, problem (~72 words)
-
-**[0:00–0:04 title card: "VeyRa: AI that reads Bangladesh's handwritten prescriptions and keeps patients safe" · Team Methamorphosis · Aethermind 2026.]**
-**[Then Speaker A on camera. At 0:12, cut to a close-up of a real handwritten prescription with the patient's and doctor's details blurred.]**
-
-**A:** "We're team Methamorphosis, and this is VeyRa: AI that reads Bangladesh's handwritten prescriptions and keeps patients safe.
-
-The average doctor visit here lasts 48 seconds. The patient leaves with a handwritten slip, and in one study of 900 prescriptions, 46% were illegible. So the patient or the pharmacy guesses. A wrong guess means the wrong medicine, or the same medicine bought twice, paid for from the family's own pocket."
-
-> **If you've done the interviews:** replace "So the patient or the pharmacy guesses." with a real line, for example: *"A pharmacist we spoke to in Mirpur said X of every 10 prescriptions need a guess."* That single sentence is worth more than any statistic.
-
----
-
-## 0:30 – 2:25 · How it works, architecture & tech (~265 words + 4 s audio clip)
-
-Before recording: open the mockup, stay on the **Patient app** tab and switch the language to **English**. On the review screen, scroll by putting the mouse over the phone.
-
-### Part 1: how it works (0:30 – 1:48)
-
-| Time | Click | Spoken |
+| Time | On screen | Say |
 |---|---|---|
-| 0:30 | **[Click step 1, Home]**, then **step 2, Scan**: the lines light up one by one | **B:** "Meet Rahima, 62, in Rajshahi. Her grandson photographs her prescription on the family phone." |
-| 0:37 | **[Click See results.]** Point the cursor at the percentages | **B:** "VeyRa reads each line and matches it only against medicines registered in Bangladesh. Every match gets a confidence score." |
-| 0:45 | **[Hover the amber Mon?s 10 card, then click Monas 10.]** | **B:** "When it isn't sure, like this line at 61%, it doesn't guess. It asks." |
-| 0:51 | **[Scroll down inside the phone to the Fexo 120 card, "Duration — not written".]** | **B:** "When the doctor didn't write how many days, VeyRa flags it and sends her to the pharmacist instead of inventing an answer." |
-| 1:00 | **[Scroll back up to the red alert.]** | **B:** "Rahima already takes Ace 500. The new Napa 500 is the same drug, paracetamol. VeyRa catches the duplicate before she doubles her dose." |
-| 1:10 | **[Scroll down, click Create schedule.]** | **B:** "It turns 1+0+1, *khabar pore*, into a morning and night plan, and reminds her in Bangla by app and SMS." |
-| 1:19 | **[Click Hear the voice reminder]** and play the audio clip (see the note below) | 🔊 *"রহিমা আপা, এখন সার্জেল খাওয়ার সময়। নাস্তার আগে একটা।"* |
-| 1:24 | **[Click step 5, Family.]** | **B:** "Her son Rafiq in Dubai pays 149 taka a month to see whether Amma took her medicine, and gets an alert when she misses a dose." |
-| 1:35 | **[Switch to the Pharmacy dashboard tab.]** Point at the two amber lines on the right | **B:** "Our first paying customers are e-pharmacies. Today their staff type up every prescription. Our API pre-reads each one for three taka, so they only check the amber lines." |
+| 0:00 | Title card: VeyRa, Team Methamorphosis, SDG 3.8 | Hi, we're team Methamorphosis, and this is VeyRa. You take a photo of a handwritten prescription, and VeyRa tells you, in Bangla, what the doctor wrote. |
+| 0:09 | A prescription writes itself on screen. "48 sec" counts up. | In Bangladesh, a doctor's visit lasts 48 seconds. On average. |
+| 0:14 | 46% of the dots turn red | You walk out with a slip like this. In one study of 900 prescriptions, almost half were illegible. |
+| 0:21 | "Which medicine is Mon~s?" | So what is "Mon-something 10"? Nobody's sure. The pharmacy guesses. |
+| 0:24 | ~¾ of out-of-pocket health spending is medicines | A wrong guess means the wrong medicine, or the same one bought twice. And the family pays for it. |
 
-### Part 2: architecture & technology (1:48 – 2:25)
+*Did the pharmacist interviews? Swap the 0:21 line for what you heard, for example: "A pharmacist in Mirpur told us X out of every 10 prescriptions need a guess." One real quote beats any statistic.*
 
-| Time | Click | Spoken |
+## 0:30–1:35 · Rahima's prescription (Speaker B)
+
+| Time | On screen | Say |
 |---|---|---|
-| 1:48 | **[Switch to the How it works tab.]** Move the cursor along the pipeline from Photo | **B:** "Now the architecture. The photo is cleaned up with OpenCV. A line detector finds each medicine, and a handwriting model, which we fine-tune in the build round on public Bangladeshi datasets, reads it." |
-| 2:02 | **[Point at Brand-lexicon matching, Dose parser, Missing-info check, Duplicate-generic check.]** | **B:** "Then come the parts we build ourselves, and why this isn't a ChatGPT wrapper: a brand-to-generic database, a matcher with confidence scores, a Bangla dose parser, and the safety checks." |
-| 2:13 | **[Point at the Safety & privacy card.]** | **B:** "It runs on React, FastAPI, PyTorch and Postgres, on our own servers, so real prescriptions never reach outside AI services. We'll publish our accuracy, including how often it's confidently wrong." |
-| 2:25 | | |
+| 0:30 | Rahima's home screen. The cursor taps Photograph a prescription and the lines light up. | This is Rahima. She's 62, she lives in Rajshahi, and her grandson snaps her prescription on the family phone. |
+| 0:37 | Results screen. The cursor points at the percentages. | VeyRa reads each line and checks it against medicines registered in Bangladesh. Every match gets a confidence score. |
+| 0:45 | The amber card at 61% pulses. The cursor picks Monas 10. | This one? Only 61% sure. So VeyRa doesn't guess. It asks Rahima to check the box. |
+| 0:51 | Fexo 120: "Duration — not written" | Here, the doctor never wrote how many days. VeyRa won't invent a number. It tells her to ask the pharmacist. |
+| 1:00 | Red alert: same medicine twice | Rahima already takes Ace 500. Napa 500 is a different brand of the same paracetamol. VeyRa flags it before she doubles her dose. |
+| 1:10 | Create schedule, then the morning and night plan | Then "1+0+1, khabar pore" becomes a simple plan: one in the morning, one at night, after food. Reminders come by app and SMS. |
+| 1:19 | The voice reminder plays | (Stay quiet. The audio clip plays.) রহিমা আপা, এখন সার্জেল খাওয়ার সময়। নাস্তার আগে একটা। |
+| 1:24 | Family view: 86% on time, a missed night dose | Her son Rafiq works in Dubai. For 149 taka a month, he sees whether Amma took her medicine, and gets an alert if she misses one. |
 
-**The audio clip:** the button in the mockup only animates and plays no sound. Have a teammate record the Bangla line and add it while editing, or save it as `assets/reminder-bn.mp3` and the simulation plays it at 1:19 by itself. If you use a text-to-speech voice instead, put a caption on screen, "AI-generated voice (TTS)", and list the tool in the README (rule 7.2).
+**The Bangla audio at 1:19:** the button only animates. Have a teammate record the line on a phone and add it in editing, or save it as `assets/reminder-bn.mp3` in the repo and the simulation plays it by itself. If it's a text-to-speech voice, put "AI-generated voice (TTS)" on screen and list the tool in the README (rule 7.2).
 
----
+## 1:35–1:48 · Who pays first: e-pharmacies (Speaker B)
 
-## 2:25 – 2:45 · UN SDG (~40 words)
+| Time | On screen | Say |
+|---|---|---|
+| 1:35 | E-pharmacy dashboard. Order #A-20418 arrives: "Reading…" | Who pays first? E-pharmacies. Right now their staff type up every prescription by hand. |
+| 1:40 | Two green lines, two amber lines, "৳3 per prescription", "2 of 4 lines need a pharmacist" | With VeyRa, each upload arrives already read, for three taka. The pharmacist checks the two amber lines instead of typing all four. |
 
-**[Show the SDG 3 icon with the text "Target 3.8 · Indicator 3.8.2". Or zoom into the SDG 3.8 card on the How it works tab.]**
+## 1:48–2:25 · Under the hood (Speaker B)
 
-**A:** "VeyRa supports SDG target 3.8: safe, affordable medicines. Medicines are three-quarters of families' out-of-pocket health spending, which indicator 3.8.2 tracks. We'll measure prescriptions read correctly, taka saved by catching duplicates, and doses taken on time."
+| Time | On screen | Say |
+|---|---|---|
+| 1:48 | Step 1: a blurry, tilted crop becomes a clean line | Quick look under the hood. OpenCV cleans up the photo, |
+| 1:52 | Step 2: boxes drawn around each line | a line detector finds each medicine, |
+| 1:56 | Step 3: the model's top guesses, with probability bars | and a handwriting model reads it. We'll fine-tune that model on Bangladeshi prescription data during the build round. |
+| 2:02 | Step 4 (OURS): only registered brands survive; 61% sits under the 90% line | The rest is our own work, not a ChatGPT wrapper. The matcher only accepts registered brands. |
+| 2:07 | Step 5 (OURS): "0+0+1 — ১ মাস" becomes a schedule | A Bangla dose parser reads "1+0+1". |
+| 2:10 | Step 6 (OURS): safety check results | Safety rules catch missing doses and duplicates. |
+| 2:14 | Step 7 (OURS): corrections become training data. The stack row appears. | Every correction becomes new training data. It runs on React, FastAPI, PyTorch and Postgres, on our own servers. |
+| 2:20 | Step 8: reminders | On Demo Day we'll show our accuracy, including how often it's confidently wrong. |
 
----
+## 2:25–2:45 · SDG target 3.8 (Speaker A)
 
-## 2:45 – 3:00 · Future plan (~30 words)
+| Time | On screen | Say |
+|---|---|---|
+| 2:25 | SDG 3 tile, target 3.8 | Our goal is SDG target 3.8: medicines people can afford and trust. |
+| 2:29 | The ~¾ ring and indicator 3.8.2 | About three-quarters of what families here pay out of pocket for health goes on medicines. Indicator 3.8.2 tracks that. |
+| 2:35 | First measure appears | So we'll measure prescriptions read correctly, |
+| 2:38 | Second measure | taka saved by catching duplicates, |
+| 2:41 | Third measure | and doses taken on time. |
 
-**[Speaker A, or the whole team, on camera. End card: the full title, mockup URL, repo URL, "Team Methamorphosis", and the small line "Reads and reminds · not medical advice".]**
+## 2:45–2:58 · Future plan (Speaker A)
 
-**A:** "We launch with one e-pharmacy and ten pharmacies in Dhaka, grow through e-pharmacy contracts and families abroad, then reach pharmacy chains nationwide. VeyRa: every prescription, understood. Thank you."
-
----
+| Time | On screen | Say |
+|---|---|---|
+| 2:45 | Roadmap: 0–3 months, pilot | We start in Dhaka with one e-pharmacy and ten pharmacies, |
+| 2:48 | 3–12 months, grow | then sign more e-pharmacies and reach families abroad, |
+| 2:50 | 12–36 months, scale, then who pays | then pharmacy chains across the country. |
+| 2:53 | End card: VeyRa, links, team | VeyRa. Every prescription, understood. Thank you! |
 
 ## YouTube upload
 
 **Title:** VeyRa: AI that reads Bangladesh's handwritten prescriptions and keeps patients safe | Team Methamorphosis | Aethermind 2026
 
-**Description:**
-> VeyRa reads handwritten Bangladeshi prescriptions, matches each medicine to registered brands, flags missing doses or durations, catches duplicate medicines, and sends Bangla reminders. Category 2.2 Medical & Healthcare · SDG target 3.8.
-> Mockup: https://atef-ui.github.io/veyra/
-> Code: https://github.com/Atef-ui/veyra
-> VeyRa reads and reminds; it is not medical advice. All prescriptions shown are fictional or used with consent.
+**Description:** VeyRa reads handwritten Bangladeshi prescriptions, matches each medicine to registered brands, flags missing doses or durations, catches duplicate medicines, and sends Bangla reminders. Category 2.2 Medical & Healthcare, SDG target 3.8. Mockup and simulation: https://atef-ui.github.io/veyra/ · Code: https://github.com/Atef-ui/veyra · The mockup and simulation were built with AI assistance (Claude); all numbers shown in them are illustrative. VeyRa reads and reminds; it is not medical advice. All prescriptions shown are fictional.
 
 **Visibility:** Unlisted.
 
----
+## Lines to avoid
 
-## What the script deliberately does NOT say
-- That the model is already fine-tuned. It says "we fine-tune in the build round".
-- That voice calls work on feature phones. The reminders are app and SMS; voice calls are on the roadmap.
-- Anything like "replaces the doctor" or dose advice.
-- Any number that isn't in the deck or `market-research.md`.
+- That the model is already fine-tuned. Say "we'll fine-tune".
+- That the numbers on screen (61%, 312 prescriptions, 71% auto-confirmed) are real results. They're illustrative until the build round.
+- That voice calls work on feature phones. Reminders are app and SMS; voice calls are planned.
+- Anything like "replaces the doctor", or dose advice.
+- Any number that isn't in the pitch deck or the market research notes.
 
 ## Recording checklist
-- [x] Team name: Methamorphosis
-- [ ] If you did the interviews, swap in the real quote
-- [ ] Blur all patient and doctor details on the real prescription shot
-- [ ] Record the Bangla audio line, or label the TTS clip as AI-generated and list the tool in the README
-- [ ] Do one rehearsal against a timer. Each section must end on or before its timestamp
-- [ ] Record at 1080p, zoomed to 125% so the phone mockup text is readable
-- [ ] Check total length under 3:00. Upload as Unlisted, test the link in a private window, and paste it into the README's "Video pitch" line
+
+- If you did the interviews, swap in the real quote at 0:21.
+- Record the Bangla audio line, or label a TTS clip as AI-generated and list the tool in the README.
+- Rehearse once with the simulation playing, out loud, against the scene changes.
+- Record at 1080p, full screen, with the mouse away from the bottom edge so the controls stay hidden.
+- Check the final video is under 3:00 if you add anything in editing. Upload as Unlisted, test the link in a private window, and paste it into the README's "Video pitch" line.
 
 ## Sources for the spoken numbers
-- 48 seconds: Irving et al., *BMJ Open* 2017
-- 46% of 900 prescriptions illegible: Haque et al., *J. Applied Pharmaceutical Science*, 2016
-- Medicines are ~¾ of out-of-pocket health spending: HIES 2016–17 analysis, *PLOS ONE* 2022
-- ৳3 per prescription, ৳149 a month, and the pilot plan: pitch deck, slides 6–7 (prices still to be validated)
 
-Full links are in [`market-research.md`](market-research.md).
+- 48-second doctor visit: Irving et al., BMJ Open, 2017.
+- 46% of 900 prescriptions illegible: Haque et al., Journal of Applied Pharmaceutical Science, 2016.
+- Medicines are about three-quarters of out-of-pocket health spending: analysis of HIES 2016–17, PLOS ONE, 2022.
+- ৳3 per prescription, ৳149 a month and the pilot plan: pitch deck, slides 6 and 7 (prices still to be validated).
+
+Full links: [`market-research.md`](market-research.md).

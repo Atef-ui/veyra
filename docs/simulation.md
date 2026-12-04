@@ -34,34 +34,34 @@ The control bar fades while playing; move the mouse to bring it back. Click the 
 
 Total length **2:58**, so the video stays under the 3:00 limit.
 
-| Time | Chapter | On screen | Spoken (from the video script) |
+| Time | Chapter | On screen | Spoken (opening words; full lines in [`video-script.md`](video-script.md)) |
 |---|---|---|---|
-| 0:00 | 01 Introduction | Title card: VeyRa, team, category, SDG 3.8 | "We're team Methamorphosis, and this is VeyRa…" |
-| 0:09 | | Handwritten prescription writes itself; **48 sec** counts up | "The average doctor visit here lasts 48 seconds." |
-| 0:14 | | **46%** dot grid fills (46 of 100 red) | "…46% were illegible." |
-| 0:21 | | "Which medicine is Mon~s? For how many days is Fexo?" | "So the patient or the pharmacy guesses." |
+| 0:00 | 01 Introduction | Title card: VeyRa, team, category, SDG 3.8 | "Hi, we're team Methamorphosis, and this is VeyRa…" |
+| 0:09 | | Handwritten prescription writes itself; **48 sec** counts up | "In Bangladesh, a doctor's visit lasts 48 seconds. On average." |
+| 0:14 | | **46%** dot grid fills (46 of 100 red) | "…almost half were illegible." |
+| 0:21 | | "Which medicine is Mon~s? For how many days is Fexo?" | "So what is 'Mon-something 10'? Nobody's sure…" |
 | 0:24 | | **~¾** of out-of-pocket spending is medicines | "A wrong guess means the wrong medicine…" |
-| 0:30 | 02 How it works | Rahima's home screen; cursor taps *Photograph a prescription*; lines light up one by one | "Meet Rahima, 62, in Rajshahi…" |
-| 0:37 | | *See results*; cursor points at the confidence scores | "…matches it only against medicines registered in Bangladesh…" |
-| 0:45 | | Amber card pulses at 61%; cursor picks **Monas 10** | "When it isn't sure… It asks." |
-| 0:51 | | Phone scrolls to Fexo 120: *Duration — not written* | "…flags it and sends her to the pharmacist…" |
+| 0:30 | 02 How it works | Rahima's home screen; cursor taps *Photograph a prescription*; lines light up one by one | "This is Rahima. She's 62…" |
+| 0:37 | | *See results*; cursor points at the confidence scores | "…checks it against medicines registered in Bangladesh…" |
+| 0:45 | | Amber card pulses at 61%; cursor picks **Monas 10** | "This one? Only 61% sure…" |
+| 0:51 | | Phone scrolls to Fexo 120: *Duration — not written* | "Here, the doctor never wrote how many days…" |
 | 1:00 | | Red duplicate alert: Ace 500 = Napa 500 = paracetamol | "Rahima already takes Ace 500…" |
-| 1:10 | | *Create schedule* → morning/night plan | "It turns 1+0+1, khabar pore, into…" |
+| 1:10 | | *Create schedule* → morning/night plan | "Then '1+0+1, khabar pore' becomes a simple plan…" |
 | 1:19 | | Voice reminder plays; Bangla line shown large | 🔊 "রহিমা আপা, এখন সার্জেল খাওয়ার সময়। নাস্তার আগে একটা।" |
-| 1:24 | | Family view: 86% on time, missed night dose highlighted | "Her son Rafiq in Dubai pays 149 taka a month…" |
-| 1:35 | 03 For pharmacies | E-pharmacy dashboard; order #A-20418 arrives, "Reading…", then 61% Review | "Our first paying customers are e-pharmacies…" |
-| 1:40 | | Pre-read lines: 2 green, 2 amber; "API · ৳3 per prescription"; "2 of 4 lines need a pharmacist" | "Our API pre-reads each one for three taka…" |
-| 1:48 | 04 Architecture & tech | Pipeline step 1 lights up: blurry, tilted crop → cleaned line | "Now the architecture… OpenCV." |
-| 1:52 | | Step 2: four line boxes drawn on the prescription | "A line detector finds each medicine," |
-| 1:56 | | Step 3: top-k guesses with probability bars | "…a handwriting model, which we fine-tune in the build round…" |
-| 2:02 | | Step 4 (ours): only registered brands survive; 61% sits below the 90% auto-confirm line | "Then come the parts we build ourselves… not a ChatGPT wrapper…" |
-| 2:07 | | Step 5 (ours): "0+0+1 — ১ মাস" → structured schedule | "a Bangla dose parser," |
-| 2:10 | | Step 6 (ours): safety check results for the whole prescription | "and the safety checks." |
-| 2:14 | | Step 7 (ours): correction → training sample flywheel; stack row and "own servers" | "It runs on React, FastAPI, PyTorch and Postgres…" |
-| 2:20 | | Step 8: reminders | "We'll publish our accuracy, including how often it's confidently wrong." |
-| 2:25 | 05 SDG target 3.8 | SDG 3 tile, indicator 3.8.2, ~¾ ring, three measures | "VeyRa supports SDG target 3.8…" |
-| 2:45 | 06 Future plan | Roadmap columns appear one by one, then who pays (৳3 · ৳499 · ৳149 · free for patients) | "We launch with one e-pharmacy and ten pharmacies in Dhaka…" |
-| 2:53 | | End card: VeyRa, links, team, "not medical advice" | "VeyRa: every prescription, understood. Thank you." |
+| 1:24 | | Family view: 86% on time, missed night dose highlighted | "Her son Rafiq works in Dubai…" |
+| 1:35 | 03 For pharmacies | E-pharmacy dashboard; order #A-20418 arrives, "Reading…", then 61% Review | "Who pays first? E-pharmacies…" |
+| 1:40 | | Pre-read lines: 2 green, 2 amber; "API · ৳3 per prescription"; "2 of 4 lines need a pharmacist" | "With VeyRa, each upload arrives already read, for three taka…" |
+| 1:48 | 04 Architecture & tech | Pipeline step 1 lights up: blurry, tilted crop → cleaned line | "Quick look under the hood. OpenCV cleans up the photo," |
+| 1:52 | | Step 2: four line boxes drawn on the prescription | "a line detector finds each medicine," |
+| 1:56 | | Step 3: top-k guesses with probability bars | "and a handwriting model reads it. We'll fine-tune…" |
+| 2:02 | | Step 4 (ours): only registered brands survive; 61% sits below the 90% auto-confirm line | "The rest is our own work, not a ChatGPT wrapper…" |
+| 2:07 | | Step 5 (ours): "0+0+1 — ১ মাস" → structured schedule | "A Bangla dose parser reads '1+0+1'." |
+| 2:10 | | Step 6 (ours): safety check results for the whole prescription | "Safety rules catch missing doses and duplicates." |
+| 2:14 | | Step 7 (ours): correction → training sample flywheel; stack row and "own servers" | "Every correction becomes new training data…" |
+| 2:20 | | Step 8: reminders | "On Demo Day we'll show our accuracy…" |
+| 2:25 | 05 SDG target 3.8 | SDG 3 tile, indicator 3.8.2, ~¾ ring, three measures | "Our goal is SDG target 3.8…" |
+| 2:45 | 06 Future plan | Roadmap columns appear one by one, then who pays (৳3 · ৳499 · ৳149 · free for patients) | "We start in Dhaka with one e-pharmacy and ten pharmacies…" |
+| 2:53 | | End card: VeyRa, links, team, "not medical advice" | "VeyRa. Every prescription, understood. Thank you!" |
 
 ## Recording the video from it
 
