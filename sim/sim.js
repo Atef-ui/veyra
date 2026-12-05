@@ -4,7 +4,8 @@
  * pre-written timeline: it shows and hides elements, moves a fake cursor and
  * switches the mockup's phone screens. It reads no image, matches no medicine
  * and computes nothing. Every name, percentage and schedule is hard-coded.
- * Timings follow docs/video-script.md (rule 3.3 time plan).
+ * Timings follow the team's recorded narration (assets/narration.m4a), which
+ * plays in sync and drives the clock while it is playing.
  */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -12,19 +13,30 @@
 
   const sim = $('#sim'), stage = $('#stage'), cur = $('#cur'), subs = $('#subs');
   const ctrl = $('#ctrl'), start = $('#simStart');
-  const TOTAL = 178;                      // 2:58, safely under the 3:00 limit
+  const TOTAL = 177.5;                    // 2:57.5, the length of the narration, under the 3:00 limit
   const CH = [
     { t: 0,   id: 'intro',  n: 'Introduction',        s: 'Intro' },
     { t: 30,  id: 'demo',   n: 'How it works',        s: 'Patient app' },
-    { t: 95,  id: 'pharm',  n: 'For pharmacies',      s: 'Pharmacy' },
-    { t: 108, id: 'arch',   n: 'Architecture & tech', s: 'Tech' },
-    { t: 145, id: 'sdg',    n: 'SDG target 3.8',      s: 'SDG' },
-    { t: 165, id: 'future', n: 'Future plan',         s: 'Future' },
+    { t: 93.5, id: 'pharm', n: 'For pharmacies',      s: 'Pharmacy' },
+    { t: 107, id: 'arch',   n: 'Architecture & tech', s: 'Tech' },
+    { t: 144, id: 'sdg',    n: 'SDG target 3.8',      s: 'SDG' },
+    { t: 162, id: 'future', n: 'Future plan',         s: 'Future' },
   ];
 
   let S = 1, instant = false, timers = [];
   let t = 0, next = 0, playing = false, last = 0, raf = 0;
-  let audio = null;
+  // The narration: the team's own voices, one track for the whole 2:57.5.
+  // While it plays, its currentTime is the clock, so picture and voice stay in step.
+  const nar = new Audio('assets/narration.m4a');
+  nar.preload = 'auto';
+  let muted = /mute/.test(location.hash);
+  let lastSync = 0;
+  const narOn = () => !muted && !nar.paused && nar.readyState >= 2;
+  function narSync() {
+    if (muted || !playing) { nar.pause(); return; }
+    if (Math.abs(nar.currentTime - t) > 0.2) { try { nar.currentTime = t; } catch (e) { /* not loaded yet */ } }
+    if (nar.paused) nar.play().catch(() => {});   // blocked or missing: the timeline runs on its own clock
+  }
 
   /* ---------- small helpers ---------- */
   const later = (ms, fn) => { if (instant) fn(); else timers.push(setTimeout(fn, ms)); };
@@ -81,12 +93,10 @@
     for (let i = 1; i <= steps; i++) later(ms / steps * i, () => el.textContent = Math.round(to * i / steps));
   }
   function voice() {
+    // The Bangla reminder line is spoken in the narration at this moment.
     const v = ph('#voice');
     v.classList.add('playing');
-    later(4500, () => v.classList.remove('playing'));
-    if (instant) return;
-    // The Bangla reminder clip (AI-generated TTS, labelled on screen).
-    try { audio = new Audio('assets/reminder-bn.m4a'); audio.play().catch(() => {}); } catch (e) { /* no clip: animation only */ }
+    later(4000, () => v.classList.remove('playing'));
   }
 
   /* ---------- scene setup ---------- */
@@ -131,24 +141,24 @@
   const B = [
     // 01 · Introduction (0:00–0:30)
     { t: 0, scene: 'intro', cap: "Hi, we're team Methamorphosis, and this is VeyRa. You take a photo of a handwritten prescription, and VeyRa tells you, in Bangla, what the doctor wrote." },
-    { t: 9, cap: "In Bangladesh, a doctor's visit lasts 48 seconds. On average.", run() {
+    { t: 9.8, cap: "In Bangladesh, a doctor's visit lasts 48 seconds. On average.", run() {
         $('#sc-intro').classList.add('prob');
         later(300, () => { k('intro', 'rx'); $$('#sc-intro [data-w]').forEach((w, i) => later(500 + i * 650, () => w.classList.add('in'))); });
         later(700, () => { k('intro', 's1'); countTo($('#cnt48'), 48, 1400); });
       } },
-    { t: 14, cap: "You walk out with a slip like this. In one study of 900 prescriptions, almost half were illegible.", run() {
+    { t: 13.8, cap: "You walk out with a slip like this. In one study of 900 prescriptions, almost half were illegible.", run() {
         k('intro', 's2');
         $$('#dots i').slice(0, 46).forEach((d, i) => later(400 + i * 22, () => d.classList.add('r')));
       } },
-    { t: 21, cap: "So what is \"Mon-something 10\"? Nobody's sure. The pharmacy guesses.", run() { k('intro', 'q'); } },
-    { t: 24, cap: "A wrong guess means the wrong medicine, or the same one bought twice. And the family pays for it.", run() { k('intro', 's3'); } },
+    { t: 20.4, cap: "So what is \"Mon-something 10\"? Nobody's sure. The pharmacy guesses.", run() { k('intro', 'q'); } },
+    { t: 25, cap: "A wrong guess means the wrong medicine, or the same one bought twice. And the family pays for it.", run() { k('intro', 's3'); } },
 
-    // 02 · How it works: patient app (0:30–1:35)
+    // 02 · How it works: patient app (0:30–1:33.5)
     { t: 30, scene: 'demo', cap: "This is Rahima. She's 62, she lives in Rajshahi, and her grandson snaps her prescription on the family phone.", run() {
         ins('meet'); rail(0);
         later(2200, () => click(ph('#s-home .cta'), () => screen('scan'), .3, .5));
       } },
-    { t: 37, cap: "VeyRa reads each line and checks it against medicines registered in Bangladesh. Every match gets a confidence score.", run() {
+    { t: 38, cap: "VeyRa reads each line and checks it against medicines registered in Bangladesh. Every match gets a confidence score.", run() {
         rail(1);
         click(ph('#toReview'), () => { screen('review'); ins('match'); later(900, () => pointTo(ph('#s-review .med .conf'), .2, .6)); });
         later(4200, () => pointTo($$('#s-review .med .conf', phone())[1], .2, .6));
@@ -159,39 +169,39 @@
         scrollPhone(low, 150);
         later(500, () => { hl(low, 'amb'); click($('.opt', low), () => $('.opt', low).classList.add('sel'), .5, .55); });
       } },
-    { t: 51, cap: "Here, the doctor never wrote how many days. VeyRa won't invent a number. It tells her to ask the pharmacist.", run() {
+    { t: 51.9, cap: "Here, the doctor never wrote how many days. VeyRa won't invent a number. It tells her to ask the pharmacist.", run() {
         ins('missing');
         const meds = $$('#s-review .med', phone()), fexo = meds[meds.length - 1];
         scrollPhone(fexo, 120);
         later(600, () => { hl(fexo, 'amb'); pointTo($('.tag.missing', fexo), .6, .6); });
       } },
-    { t: 60, cap: "Rahima already takes Ace 500. Napa 500 is a different brand of the same paracetamol. VeyRa flags it before she doubles her dose.", run() {
+    { t: 60.4, cap: "Rahima already takes Ace 500. Napa 500 is a different brand of the same paracetamol. VeyRa flags it before she doubles her dose.", run() {
         ins('dup'); rail(2);
         const al = ph('#s-review .alert');
         scrollPhone(al, 70);
         later(600, () => { hl(al, 'warn'); pointTo(al, .75, .7); });
       } },
-    { t: 70, cap: "Then \"1+0+1, <i>khabar pore</i>\" becomes a simple plan: one in the morning, one at night, after food. Reminders come by app and SMS.", run() {
+    { t: 69.9, cap: "Then \"1+0+1, <i>khabar pore</i>\" becomes a simple plan: one in the morning, one at night, after food. Reminders come by app and SMS.", run() {
         ins('sched'); rail(3); hl(null);
         const btn = ph('#s-review .primary');
         scrollPhone(btn, 300);
         later(700, () => click(btn, () => screen('schedule')));
         later(3300, () => pointTo(ph('#s-schedule .slot'), .7, .5));
       } },
-    { t: 79, cap: '🔊 “রহিমা আপা, এখন সার্জেল খাওয়ার সময়। নাস্তার আগে একটা।”', run() {
+    { t: 78.1, cap: '🔊 “রহিমা আপা, এখন সার্জেল খাওয়ার সময়। নাস্তার আগে একটা।”', run() {
         ins('voice');
         const v = ph('#voice');
         scrollPhone(v, 260);
         later(500, () => click(ph('#play'), voice));
       } },
-    { t: 84, cap: "Her son Rafiq works in Dubai. For 149 taka a month, he sees whether Amma took her medicine, and gets an alert if she misses one.", run() {
+    { t: 84.6, cap: "Her son Rafiq works in Dubai. For 149 taka a month, he sees whether Amma took her medicine, and gets an alert if she misses one.", run() {
         ins('family'); rail(4);
         click(ph('.bnav button[data-go="family"]'), () => screen('family'));
         later(4000, () => { const a = $('.dose', $$('#s-family .card', phone())[1]); hl(a, 'warn'); pointTo(a, .6, .5); });
       } },
 
-    // 03 · For pharmacies (1:35–1:48)
-    { t: 95, scene: 'pharm', cap: "Who pays first? E-pharmacies. Right now their staff type up every prescription by hand.", run() {
+    // 03 · For pharmacies (1:33.5–1:47)
+    { t: 93.5, scene: 'pharm', cap: "Who pays first? E-pharmacies. Right now their staff type up every prescription by hand.", run() {
         k('pharm', 'lap');
         later(1500, () => {
           const tr = document.createElement('tr');
@@ -205,35 +215,35 @@
           });
         });
       } },
-    { t: 100, cap: "With VeyRa, each upload arrives already read, for three taka. The pharmacist checks the two amber lines instead of typing all four.", run() {
+    { t: 99.5, cap: "With VeyRa, each upload arrives already read, for three taka. The pharmacist checks the two amber lines instead of typing all four.", run() {
         k('pharm', 'phpanel');
         later(500, () => { $('#phA1').style.background = '#FFF3DC'; $('#phA2').style.background = '#FFF3DC'; });
-        later(1400, () => k('pharm', 'price'));
-        later(3000, () => { k('pharm', 'phsum'); $('#phDup').textContent = '15'; });
+        later(2300, () => k('pharm', 'price'));
+        later(3600, () => { k('pharm', 'phsum'); $('#phDup').textContent = '15'; });
       } },
 
-    // 04 · Architecture & tech (1:48–2:25)
-    { t: 108, scene: 'arch', cap: "Quick look under the hood. OpenCV cleans up the photo,", run() { node(1); } },
-    { t: 112, cap: "a line detector finds each medicine,", run() { node(2); } },
-    { t: 116, cap: "and a handwriting model reads it. We'll fine-tune that model on Bangladeshi prescription data during the build round.", run() { node(3); } },
-    { t: 122, cap: "The rest is our own work, not a ChatGPT wrapper. The matcher only accepts registered brands.", run() { node(4); } },
-    { t: 127, cap: "A Bangla dose parser reads \"1+0+1\".", run() { node(5); } },
-    { t: 130, cap: "Safety rules catch missing doses and duplicates.", run() { node(6); } },
-    { t: 134, cap: "Every correction becomes new training data. It runs on React, FastAPI, PyTorch and Postgres, on our own servers.", run() { node(7); later(600, () => k('arch', 'stack')); } },
-    { t: 140, cap: "On Demo Day we'll show our accuracy, including how often it's confidently wrong.", run() { node(8); } },
+    // 04 · Architecture & tech (1:47–2:24)
+    { t: 107, scene: 'arch', cap: "Quick look under the hood. OpenCV cleans up the photo,", run() { node(1); } },
+    { t: 111.4, cap: "a line detector finds each medicine,", run() { node(2); } },
+    { t: 114.3, cap: "and a handwriting model reads it. We'll fine-tune that model on Bangladeshi prescription data during the build round.", run() { node(3); } },
+    { t: 121.3, cap: "The rest is our own work, not a ChatGPT wrapper. The matcher only accepts registered brands.", run() { node(4); } },
+    { t: 126.9, cap: "A Bangla dose parser reads \"1+0+1\".", run() { node(5); } },
+    { t: 129.7, cap: "Safety rules catch missing doses and duplicates.", run() { node(6); } },
+    { t: 132.7, cap: "Every correction becomes new training data. It runs on React, FastAPI, PyTorch and Postgres, on our own servers.", run() { node(7); later(2200, () => k('arch', 'stack')); } },
+    { t: 139.35, cap: "On Demo Day we'll show our accuracy, including how often it's confidently wrong.", run() { node(8); } },
 
-    // 05 · SDG (2:25–2:45)
-    { t: 145, scene: 'sdg', cap: "Our goal is SDG target 3.8: medicines people can afford and trust.", run() { k('sdg', 'tile'); later(500, () => k('sdg', 'h')); } },
-    { t: 149, cap: "About three-quarters of what families here pay out of pocket for health goes on medicines. Indicator 3.8.2 tracks that.", run() { k('sdg', 'd'); } },
-    { t: 155, cap: "So we'll measure prescriptions read correctly,", run() { k('sdg', 'm1'); } },
-    { t: 158, cap: "taka saved by catching duplicates,", run() { k('sdg', 'm2'); } },
-    { t: 161, cap: "and doses taken on time.", run() { k('sdg', 'm3'); } },
+    // 05 · SDG (2:24–2:42)
+    { t: 144, scene: 'sdg', cap: "Our goal is SDG target 3.8: medicines people can afford and trust.", run() { k('sdg', 'tile'); later(500, () => k('sdg', 'h')); } },
+    { t: 148.9, cap: "About three-quarters of what families here pay out of pocket for health goes on medicines. Indicator 3.8.2 tracks that.", run() { k('sdg', 'd'); } },
+    { t: 155.8, cap: "So we'll measure prescriptions read correctly,", run() { k('sdg', 'm1'); } },
+    { t: 158.1, cap: "taka saved by catching duplicates,", run() { k('sdg', 'm2'); } },
+    { t: 159.9, cap: "and doses taken on time.", run() { k('sdg', 'm3'); } },
 
-    // 06 · Future plan (2:45–2:58)
-    { t: 165, scene: 'future', cap: "We start in Dhaka with one e-pharmacy and ten pharmacies,", run() { k('future', 'h'); later(300, () => k('future', 'c1')); } },
-    { t: 168, cap: "then sign more e-pharmacies and reach families abroad,", run() { k('future', 'c2'); } },
-    { t: 170.5, cap: "then pharmacy chains across the country.", run() { k('future', 'c3'); later(900, () => { k('future', 'rev'); k('future', 'rev2'); }); } },
-    { t: 173, cap: "VeyRa. Every prescription, understood. Thank you!", run() { k('future', 'end'); } },
+    // 06 · Future plan (2:42–2:57.5)
+    { t: 162, scene: 'future', cap: "We start in Dhaka with one e-pharmacy and ten pharmacies,", run() { k('future', 'h'); later(300, () => k('future', 'c1')); } },
+    { t: 165.3, cap: "then sign more e-pharmacies and reach families abroad,", run() { k('future', 'c2'); } },
+    { t: 168.1, cap: "then pharmacy chains across the country.", run() { k('future', 'c3'); later(900, () => { k('future', 'rev'); }); } },
+    { t: 170.95, cap: "VeyRa. Every prescription, understood. Thank you!", run() { k('future', 'end'); } },
   ];
 
   function fire(b) {
@@ -246,7 +256,6 @@
   function seek(to) {
     to = Math.max(0, Math.min(TOTAL, to));
     clearTimers();
-    if (audio) { audio.pause(); audio = null; }
     let ci = 0;
     CH.forEach((c, i) => { if (c.t <= to) ci = i; });
     const first = B.findIndex(b => b.t === CH[ci].t);
@@ -257,12 +266,19 @@
     instant = false; sim.classList.remove('instant');
     for (; i < B.length && B[i].t <= to; i++) fire(B[i]);
     next = i; t = to;
+    narSync();
     ui();
   }
 
   function frame(now) {
     if (playing) {
-      t += (now - last) / 1000;
+      // Follow the narration while it is in step; otherwise run on our own clock
+      // and try to bring the audio back (at most once a second).
+      if (narOn() && Math.abs(nar.currentTime - t) < 0.5) t = nar.currentTime;
+      else {
+        t += (now - last) / 1000;
+        if (now - lastSync > 1000) { lastSync = now; narSync(); }
+      }
       while (next < B.length && B[next].t <= t) fire(B[next++]);
       if (t >= TOTAL) { t = TOTAL; pause(); }
       ui();
@@ -277,10 +293,12 @@
     playing = true;
     sim.classList.remove('reveal');
     $('#cPlay').textContent = '❚❚';
+    narSync();
     poke();
   }
   function pause() {
     playing = false;
+    nar.pause();
     $('#cPlay').textContent = '▶';
     ctrl.classList.remove('fade'); sim.classList.remove('nocur');
   }
@@ -346,7 +364,6 @@
   }
   function close() {
     pause(); clearTimers(); cancelAnimationFrame(raf);
-    if (audio) { audio.pause(); audio = null; }
     hl(null);
     placeholder.replaceWith($('#phoneSlot .phone'));
     sim.hidden = true;
@@ -375,6 +392,14 @@
   $('#cNext').addEventListener('click', () => step(1));
   $('#cCap').addEventListener('click', () => $('#cCap').classList.toggle('off', sim.classList.toggle('nocaps')));
   $('#cHide').addEventListener('click', () => setClean(!sim.classList.contains('clean')));
+  function setMute(on) {
+    muted = on;
+    $('#cSnd').textContent = on ? '🔇' : '🔊';
+    $('#cSnd').classList.toggle('off', on);
+    narSync();
+  }
+  setMute(muted);
+  $('#cSnd').addEventListener('click', () => setMute(!muted));
   $('#cExit').addEventListener('click', close);
   $('#tbar').addEventListener('click', e => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -395,6 +420,7 @@
     else if (key === 'arrowleft') { e.preventDefault(); step(-1); }
     else if (key >= '1' && key <= '6') { start.hidden = true; seek(CH[+key - 1].t); }
     else if (key === 'c') $('#cCap').click();
+    else if (key === 'm') setMute(!muted);
     else if (key === 'h') setClean(!sim.classList.contains('clean'));
     else if (key === 'r') { seek(0); play(); }
     else if (key === 'escape') close();

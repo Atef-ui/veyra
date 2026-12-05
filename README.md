@@ -12,7 +12,7 @@ Category: **2.2 Medical & Healthcare** · SDG target: **3.8** (access to safe, e
 | ▶ **3-minute simulation** | https://atef-ui.github.io/veyra/#simulation |
 | 🔗 Clickable mockup | https://atef-ui.github.io/veyra/ |
 | 📄 Pitch deck | https://drive.google.com/file/d/1ZqY7Aq1JGEhjJ2Fsabi05C6GzSeaRKpk/view |
-| 🎬 Video pitch | _add YouTube link_ |
+| 🎬 Video pitch | https://youtu.be/R5P3Bt8mi3U |
 
 [![The VeyRa simulation: one handwritten line traced through the pipeline](assets/screenshots/08-lexicon.png)](https://atef-ui.github.io/veyra/#simulation)
 
@@ -35,9 +35,9 @@ The simulation tells the whole story with one patient, one prescription and one 
 |---|---|
 | **0:00 · The problem.** A 48-second visit ends with a slip nobody can read. 46% of 900 prescriptions were illegible.<br>[![Problem](assets/screenshots/01-problem.png)](https://atef-ui.github.io/veyra/#simulation=27) | **0:30 · Snap.** Rahima, 62, in Rajshahi. Her grandson photographs the prescription and every line is located.<br>[![Scan](assets/screenshots/02-scan.png)](https://atef-ui.github.io/veyra/#simulation=36) |
 | **0:45 · Not sure? It asks.** "Mon~s 10" is matched at only 61%, so VeyRa asks instead of guessing.<br>[![Unsure line](assets/screenshots/03-unsure.png)](https://atef-ui.github.io/veyra/#simulation=50) | **1:00 · Duplicate caught.** Napa 500 and her current Ace 500 are both paracetamol.<br>[![Duplicate](assets/screenshots/04-duplicate.png)](https://atef-ui.github.io/veyra/#simulation=68) |
-| **1:19 · Bangla reminder.** "1+0+1, খাবার পরে" becomes a morning and night plan, by app and SMS.<br>[![Voice reminder](assets/screenshots/05-voice.png)](https://atef-ui.github.io/veyra/#simulation=83) | **1:24 · Family plan.** Her son in Dubai sees missed doses for ৳149 a month.<br>[![Family](assets/screenshots/06-family.png)](https://atef-ui.github.io/veyra/#simulation=93) |
-| **1:35 · E-pharmacies pay.** Uploads arrive pre-read; the pharmacist checks only the amber lines.<br>[![Pharmacy](assets/screenshots/07-pharmacy.png)](https://atef-ui.github.io/veyra/#simulation=106) | **1:48 · Under the hood.** One line traced through all eight pipeline steps.<br>[![Safety checks](assets/screenshots/09-safety.png)](https://atef-ui.github.io/veyra/#simulation=133) |
-| **2:25 · SDG 3.8.** Medicines are about ¾ of out-of-pocket health spending. Three things we'll measure.<br>[![SDG](assets/screenshots/10-sdg.png)](https://atef-ui.github.io/veyra/#simulation=164) | **2:45 · Roadmap and who pays.** Dhaka pilot → e-pharmacy contracts → chains nationwide.<br>[![Roadmap](assets/screenshots/11-roadmap.png)](https://atef-ui.github.io/veyra/#simulation=172.9) |
+| **1:18 · Bangla reminder.** "1+0+1, খাবার পরে" becomes a morning and night plan, by app and SMS.<br>[![Voice reminder](assets/screenshots/05-voice.png)](https://atef-ui.github.io/veyra/#simulation=83) | **1:25 · Family plan.** Her son in Dubai sees missed doses for ৳149 a month.<br>[![Family](assets/screenshots/06-family.png)](https://atef-ui.github.io/veyra/#simulation=93) |
+| **1:33 · E-pharmacies pay.** Uploads arrive pre-read; the pharmacist checks only the amber lines.<br>[![Pharmacy](assets/screenshots/07-pharmacy.png)](https://atef-ui.github.io/veyra/#simulation=106) | **1:47 · Under the hood.** One line traced through all eight pipeline steps.<br>[![Safety checks](assets/screenshots/09-safety.png)](https://atef-ui.github.io/veyra/#simulation=133) |
+| **2:24 · SDG 3.8.** Medicines are about ¾ of out-of-pocket health spending. Three things we'll measure.<br>[![SDG](assets/screenshots/10-sdg.png)](https://atef-ui.github.io/veyra/#simulation=160) | **2:42 · Roadmap and who pays.** Dhaka pilot → e-pharmacy contracts → chains nationwide.<br>[![Roadmap](assets/screenshots/11-roadmap.png)](https://atef-ui.github.io/veyra/#simulation=170.5) |
 
 How to play, pause, jump and record it: [`docs/simulation.md`](docs/simulation.md).
 
@@ -180,7 +180,6 @@ Details: [`docs/architecture.md`](docs/architecture.md#privacy-safety-and-positi
 | Claude (Anthropic) | Drafting the static mockup, the scripted simulation, documentation, pitch deck layout and video script; desk research |
 | Google Fonts (Hind Siliguri, Inter, Caveat) | Typography in the mockup, simulation and deck |
 | Mermaid (rendered by GitHub) | Diagrams in this README |
-| Narakeet (text-to-speech) | The Bangla voice reminder in the simulation (`assets/reminder-bn.m4a`). It is AI-generated and labelled on screen |
 
 _Planned for the build round, and to be listed here as they are used:_ PyTorch, Hugging Face Transformers, OpenCV, RapidFuzz, FastAPI, PostgreSQL. Datasets: Doctor's Handwritten Prescription BD, RxHandBD, Image-to-Text Bilingual Dataset from Medical Prescriptions (licences to be checked before use).
 

@@ -3,7 +3,7 @@
 **3-minute video pitch script** · Team Methamorphosis · Aethermind 2026, Round 1 · Category 2.2 Medical & Healthcare · SDG target 3.8
 
 **Record from:** the simulation at [atef-ui.github.io/veyra/#simulation=0&clean](https://atef-ui.github.io/veyra/#simulation=0&clean). It plays the whole video by itself, so nobody clicks during the take. You just talk.
-**Length:** 2:58, so it stays under the 3:00 limit. Upload to YouTube as Unlisted.
+**Length:** 2:57.5, so it stays under the 3:00 limit. Upload to YouTube as Unlisted.
 **Speakers:** A does the intro, the SDG part and the close. B does Rahima's story, the pharmacy and the tech. With one speaker, A reads everything.
 **How to read it:** explain VeyRa the way you'd explain it to a friend, not like a presentation. Short sentences, a pause at every full stop, and say "VeyRa" the same way every time (agree on it first).
 **Timing:** the times below are when the simulation changes the screen. Start each line when you see the change. If you finish early, stay quiet until the next change.
@@ -49,10 +49,10 @@ The same script is in the team's Google Doc. Scene list, controls and recording 
 | 0:51 | Fexo 120: "Duration — not written" | Here, the doctor never wrote how many days. VeyRa won't invent a number. It tells her to ask the pharmacist. |
 | 1:00 | Red alert: same medicine twice | Rahima already takes Ace 500. Napa 500 is a different brand of the same paracetamol. VeyRa flags it before she doubles her dose. |
 | 1:10 | Create schedule, then the morning and night plan | Then "1+0+1, khabar pore" becomes a simple plan: one in the morning, one at night, after food. Reminders come by app and SMS. |
-| 1:19 | The voice reminder plays | (Stay quiet. The audio clip plays.) রহিমা আপা, এখন সার্জেল খাওয়ার সময়। নাস্তার আগে একটা। |
+| 1:18 | The voice reminder plays | রহিমা আপা, এখন সার্জেল খাওয়ার সময়। নাস্তার আগে একটা। |
 | 1:24 | Family view: 86% on time, a missed night dose | Her son Rafiq works in Dubai. For 149 taka a month, he sees whether Amma took her medicine, and gets an alert if she misses one. |
 
-**The Bangla audio at 1:19:** the simulation plays the clip by itself (`assets/reminder-bn.m4a`, 4.7 seconds). It's an AI-generated voice made with Narakeet, so the label "AI-generated voice (TTS · Narakeet)" shows on screen while it plays, and the tool is listed in the README (rule 7.2). Stay quiet while it plays.
+**The Bangla line at 1:18** is spoken by the team in the recorded narration. No AI-generated voice is used.
 
 ## 1:35–1:48 · Who pays first: e-pharmacies (Speaker B)
 
@@ -112,7 +112,7 @@ The same script is in the team's Google Doc. Scene list, controls and recording 
 ## Recording checklist
 
 - If you did the interviews, swap in the real quote at 0:21.
-- The Bangla voice clip is already in the simulation, labelled as AI-generated and listed in the README. Nothing to record.
+- Done: the narration is recorded (six parts, one per chapter) and plays with the simulation (`assets/narration.m4a`). The timeline was retimed to match it, so the chapters now start at 0:00, 0:30, 1:33.5, 1:47, 2:24 and 2:42.
 - Rehearse once with the simulation playing, out loud, against the scene changes.
 - Record at 1080p, full screen, with the mouse away from the bottom edge so the controls stay hidden.
 - Check the final video is under 3:00 if you add anything in editing. Upload as Unlisted, test the link in a private window, and paste it into the README's "Video pitch" line.
